@@ -2702,6 +2702,14 @@
 		color: #fff;
 	}
 	
+	.flex-list[style*="--swatch-bg"]::after {
+		background: var(--swatch-bg);
+	}
+	
+	.flex-list[style*="--swatch-fg"]:hover > span {
+		color: var(--swatch-fg);
+	}
+	
 	.flex-list-left {
 		width:15%;
 		text-align:left;
