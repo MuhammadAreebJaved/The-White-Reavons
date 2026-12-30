@@ -466,8 +466,8 @@ Function Page Load
 					}); 
 				}
 				
-				gsap.set($("#hero-bg-image"), {scale:1.1 , opacity:0});
-				gsap.to($("#hero-bg-image"), {duration: 1, force3D:true, scale:1 , opacity:1, delay:0.8, ease:Power2.easeOut});
+				gsap.set($("#hero-bg-image"), {scale:1.06 , opacity:0});
+				gsap.to($("#hero-bg-image"), {duration: 0.7, force3D:true, scale:1 , opacity:1, delay:0.15, ease:Power2.easeOut});
 				
 				gsap.utils.toArray('.hero-pixels-cover').forEach((pixelWrapper, index) => {
 					const pixelAnimation = pixelWrapper.querySelectorAll(".pixel");
@@ -476,7 +476,7 @@ Function Page Load
 						duration: 0.2,
 						opacity: 0,
 						delay: function() {						
-							return gsap.utils.random(1, 1.5);
+							return gsap.utils.random(0.25, 0.55);
 						},
 						ease: Power4.easeOut,
 						onComplete: function() {
@@ -489,15 +489,15 @@ Function Page Load
 				});	
 				
 				
-				gsap.to($(".clapat-header"), { duration: 0.45, opacity:1, yPercent:0, delay:0.25, ease: Power2.easeOut, });
+				gsap.to($(".clapat-header"), { duration: 0.35, opacity:1, yPercent:0, delay:0.1, ease: Power2.easeOut, });
 				
-				gsap.to($(".hero-footer-left, .hero-footer-right"), {duration: 0.45, y:0, opacity:1, delay:0.25, ease:Power2.easeOut, onComplete: function() {
+				gsap.to($(".hero-footer-left, .hero-footer-right"), {duration: 0.35, y:0, opacity:1, delay:0.1, ease:Power2.easeOut, onComplete: function() {
 					$("#hero-footer.has-border").addClass("visible");																			
 				}});
 				
 				gsap.set($("#main-page-content"), {opacity:0});				
 																										
-				gsap.to($("#main-page-content, #page-nav"), {duration: 1.7, opacity:1, delay:0.5, ease:Power3.easeOut, onComplete: function() {
+				gsap.to($("#main-page-content, #page-nav"), {duration: 0.75, opacity:1, delay:0.15, ease:Power3.easeOut, onComplete: function() {
 					gsap.set($("#main-page-content"), { clearProps: "y" });
 					gsap.set($(".page-nav-caption .caption-timeline span"), { yPercent:0, opacity:1});
 					gsap.set($(".next-caption .caption-timeline span"), { yPercent:0, opacity:1});
@@ -510,11 +510,9 @@ Function Page Load
 		
 		if (!$('body').hasClass("disable-ajaxload")) {
 			
-			
-			var perfData = performance.getEntriesByType('navigation')[0] || performance.timing;
-			var EstimatedTime = -(perfData.loadEventEnd - perfData.startTime);
-			var time = Math.min(Math.max(((EstimatedTime / 100) % 50) * 1000, 5000), 20000);
-			var timeSeconds = time/1000 - 1.5
+			// Fast, snappy preloader (was 5,000–20,000ms artificial wait)
+			var time = 800;
+			var timeSeconds = 0.5;
 			window.preloaderTimeout = time; 
 			
 			var tl = gsap.timeline({				
@@ -523,33 +521,33 @@ Function Page Load
 		
 			tl.to('.percentage-first span', {
 				y: 0,
-				duration: 1.5,
+				duration: 0.4,
 				ease: 'expo.out',
 		
-			}, timeSeconds - 1)
+			}, 0.05)
 		
 			tl.to('.number_2', {
 				yPercent: -900,
-				duration: timeSeconds - 1,
+				duration: 0.5,
 				ease: 'expo.inOut'
-			}, .75)
+			}, 0.05)
 		
 			tl.to('.number_3', {
 				yPercent: -900,
-				duration: timeSeconds - 1,
+				duration: 0.55,
 				ease: 'expo.inOut'
 		
-			}, 1)
+			}, 0.08)
 		
 			tl.play()
 			
-			gsap.to($(".percentage, .percentage-first"), {duration: 1.2, delay:timeSeconds, opacity: 0, y: - $('.percentage-wrapper').height(),  ease: 'expo.inOut' });
-			gsap.to($(".percentage-last span"), {duration: 1.2, delay:timeSeconds, opacity: 1, y: 0,  ease: 'expo.inOut', onComplete: function() {
-				gsap.to($(".percentage-last"), {duration: 0.5, opacity: 0, y:-30});
+			gsap.to($(".percentage, .percentage-first"), {duration: 0.3, delay:timeSeconds, opacity: 0, y: - $('.percentage-wrapper').height(),  ease: 'expo.inOut' });
+			gsap.to($(".percentage-last span"), {duration: 0.3, delay:timeSeconds, opacity: 1, y: 0,  ease: 'expo.inOut', onComplete: function() {
+				gsap.to($(".percentage-last"), {duration: 0.25, opacity: 0, y:-20});
 			}});
 			
 			
-			// Fading Out Loadbar on Finised
+			// Fading Out Loadbar on Finished
 			setTimeout(function(){				
 				initOnFirstLoad();						  
 			}, time);
