@@ -20,14 +20,13 @@
             font-family: 'Poppins', sans-serif;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-            overflow-y: auto;
-            height: auto;
-            min-height: 100vh;
+            overflow: hidden;
+            height: 100vh;
+            width: 100%;
         }
         * { box-sizing: border-box; }
 
-        /* Fullscreen Persistent Intro Video Backdrop */
+        /* Fullscreen Intro Video (shown on Step 1, faded out & paused on Steps 2–6 for zero lag) */
         .funnel-bg-video-wrap {
             position: fixed;
             inset: 0;
@@ -35,24 +34,21 @@
             overflow: hidden;
             background: #020203;
             pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity;
+        }
+        .funnel-bg-video-wrap.is-hidden {
+            opacity: 0;
+        }
+        .funnel-bg-video-wrap.is-off {
+            display: none;
         }
         .funnel-bg-video {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: blur(0px) brightness(1);
-            opacity: 1;
-            transform: scale(1);
-            transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: filter, opacity, transform;
-        }
-        body.is-funnel-blurred .funnel-bg-video {
-            filter: blur(20px) brightness(0.48) saturate(1.12);
-            opacity: 0.38;
-            transform: scale(1.08);
         }
         .funnel-bg-scrim {
             position: fixed;
@@ -60,10 +56,10 @@
             z-index: 0;
             pointer-events: none;
             background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 32%, rgba(0,0,0,0.18) 68%, rgba(0,0,0,0.72) 100%);
-            transition: opacity 0.7s ease;
+            transition: opacity 0.55s ease;
         }
         body.is-funnel-blurred .funnel-bg-scrim {
-            background: linear-gradient(180deg, rgba(2,2,3,0.58) 0%, rgba(2,2,3,0.45) 50%, rgba(2,2,3,0.72) 100%);
+            opacity: 0;
         }
 
         /* Pure Obsidian + Diagonal Volumetric Orange Spotlight Beams */
@@ -226,11 +222,11 @@
             left: 0;
             width: 100%;
             z-index: 50;
-            padding: 20px 44px;
+            padding: 15px 40px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 65%, rgba(0,0,0,0) 100%);
+            background: linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 65%, rgba(0,0,0,0) 100%);
             backdrop-filter: blur(8px);
         }
         .funnel-header img {
@@ -268,10 +264,10 @@
             border-color: #FFFFFF;
         }
 
-        /* Funnel Shell — Distinct Foreground Layer Above Aurora & Ravens */
+        /* Funnel Shell — Exact 100vh Centered Viewport Above Aurora & Ravens */
         .funnel-main {
-            min-height: 100vh;
-            padding: 112px 24px 72px;
+            height: 100vh;
+            padding: 72px 24px 54px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -279,6 +275,7 @@
             position: relative;
             z-index: 20;
             pointer-events: none;
+            overflow: hidden;
         }
         .funnel-shell {
             width: 100%;
@@ -349,10 +346,14 @@
 
         /* Progress Bar */
         .funnel-progress-wrap {
-            margin-bottom: 32px;
+            max-width: 560px;
+            margin: 0 auto 18px;
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
+        }
+        body.is-step-6 .funnel-progress-wrap {
+            max-width: 880px;
         }
         .funnel-progress-label {
             font-size: 12px;
@@ -397,21 +398,21 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #FE6A01;
-            margin: 0 0 12px;
+            margin: 0 0 8px;
         }
         .funnel-heading {
-            font-size: clamp(26px, 3.4vw, 38px);
+            font-size: clamp(24px, 3vw, 34px);
             font-weight: 600;
-            line-height: 1.16;
+            line-height: 1.15;
             letter-spacing: -0.025em;
-            margin: 0 0 10px;
+            margin: 0 0 8px;
             color: #FFFFFF;
         }
         .funnel-subtext {
-            font-size: 14px;
-            line-height: 1.58;
+            font-size: 13.5px;
+            line-height: 1.5;
             color: rgba(255,255,255,0.62);
-            margin: 0 0 28px;
+            margin: 0 0 20px;
             max-width: 560px;
         }
         .funnel-card .funnel-eyebrow,
@@ -424,9 +425,9 @@
             margin-right: auto;
         }
         .funnel-card-icon {
-            width: 38px;
-            height: 38px;
-            margin: 0 auto 16px;
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 12px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -434,10 +435,23 @@
             background: rgba(255,255,255,0.06);
             border: 1px dashed rgba(255,255,255,0.38);
             color: #FFFFFF;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        /* Video Container */
+        /* Video Container (Step 6 Matched Presentation — sized to fit 100vh cleanly) */
+        #step-6 {
+            text-align: center;
+        }
+        #step-6 .funnel-subtext {
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 14px;
+        }
+        #step-6 .funnel-video-frame {
+            max-width: 720px;
+            max-height: 44vh;
+            margin: 0 auto 14px;
+        }
         .funnel-video-frame {
             position: relative;
             width: 100%;
@@ -445,9 +459,9 @@
             background: #0B0B0D;
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 24px 60px rgba(0,0,0,0.65);
-            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 20px 54px rgba(0,0,0,0.65);
+            margin-bottom: 20px;
         }
         .funnel-video-frame video {
             width: 100%;
@@ -495,7 +509,7 @@
             border-color: #FE6A01;
         }
 
-        /* Question Card — Sleek Matte Smoked-Glass Modal (matching reference) */
+        /* Question Card — Sleek Matte Smoked-Glass Modal (compact to fit 100vh) */
         .funnel-card {
             max-width: 560px;
             margin: 0 auto;
@@ -504,22 +518,22 @@
                 radial-gradient(ellipse 70% 50% at 100% 6%, rgba(255,255,255,0.12) 0%, transparent 55%),
                 linear-gradient(165deg, rgba(36,35,38,0.86) 0%, rgba(20,20,22,0.88) 55%, rgba(18,18,20,0.92) 100%);
             border: 1px solid rgba(255,255,255,0.16);
-            border-radius: 30px;
-            padding: 44px 40px 38px;
+            border-radius: 26px;
+            padding: 32px 36px 28px;
             backdrop-filter: blur(28px) saturate(140%);
             -webkit-backdrop-filter: blur(28px) saturate(140%);
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.22),
                 inset -1px 0 0 rgba(254,106,1,0.16),
-                0 38px 96px rgba(0,0,0,0.85);
+                0 34px 86px rgba(0,0,0,0.85);
         }
         .funnel-card.funnel-card-wide {
-            max-width: 680px;
+            max-width: 660px;
         }
 
         /* Custom Dropdown & Inputs */
         .funnel-field {
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
         .funnel-label {
             display: block;
@@ -600,11 +614,11 @@
         }
         .cselect-menu {
             position: absolute;
-            top: calc(100% + 10px);
+            top: calc(100% + 8px);
             left: 0;
             right: 0;
             z-index: 60;
-            max-height: 290px;
+            max-height: 224px;
             overflow-y: auto;
             padding: 8px;
             border-radius: 16px;
@@ -756,16 +770,16 @@
         .funnel-stage-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 14px;
-            margin-bottom: 24px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
         .funnel-stage-card {
             position: relative;
             display: flex;
             align-items: flex-start;
             gap: 14px;
-            padding: 16px 18px;
-            border-radius: 14px;
+            padding: 13px 16px;
+            border-radius: 13px;
             background: rgba(255,255,255,0.075);
             border: 1px solid rgba(255,255,255,0.08);
             cursor: pointer;
@@ -820,8 +834,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            margin-top: 28px;
+            gap: 14px;
+            margin-top: 18px;
             flex-wrap: wrap;
         }
         .funnel-actions.is-center {
@@ -880,46 +894,51 @@
 
         .funnel-error {
             color: #FF8C66;
-            font-size: 13px;
-            margin: 10px 0 0;
-            min-height: 20px;
+            font-size: 12.5px;
+            margin: 6px 0 0;
+            min-height: 16px;
         }
 
-        /* Section 6 Recap Chips & Booking Form */
+        /* Section 6 Recap Chips & Clean Swap-In Booking Form */
         .funnel-recap {
+            max-width: 860px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin: 0 0 28px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 0 auto 14px;
+            text-align: left;
         }
         .funnel-recap-item {
-            background: rgba(255,255,255,0.035);
-            border: 1px solid rgba(255,255,255,0.11);
+            background: rgba(255,255,255,0.055);
+            border: 1px solid rgba(255,255,255,0.12);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: 15px 18px;
+            border-radius: 12px;
+            padding: 10px 13px;
         }
         .funnel-recap-key {
-            font-size: 11px;
+            font-size: 10px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #FE6A01;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
         .funnel-recap-val {
-            font-size: 13px;
-            line-height: 1.45;
-            color: rgba(255,255,255,0.9);
+            font-size: 12px;
+            line-height: 1.35;
+            color: rgba(255,255,255,0.92);
         }
         .funnel-booking-wrap {
             display: none;
-            margin-top: 32px;
+            margin-top: 0;
             animation: stepEnter 0.35s ease forwards;
         }
         .funnel-booking-wrap.is-visible {
             display: block;
+        }
+        #step-6.is-booking-open .step6-video-view {
+            display: none;
         }
         .funnel-form-grid {
             display: grid;
@@ -950,18 +969,23 @@
             color: #FFD7BF;
         }
 
-        /* Footer */
+        /* Footer — Fixed Bottom Bar (zero flow height, never pushes scrollbar) */
         .funnel-footer {
-            position: relative;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
             z-index: 5;
             width: 100%;
-            padding: 28px 44px;
+            padding: 14px 40px;
             border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(2,2,3,0.45);
+            backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            font-size: 13px;
+            font-size: 12.5px;
             color: rgba(255,255,255,0.55);
             flex-wrap: wrap;
         }
@@ -973,13 +997,14 @@
         .funnel-footer a:hover { color: #FE6A01; }
 
         @media (max-width: 768px) {
-            .funnel-header { padding: 16px 20px; }
+            html, body { overflow-y: auto; height: auto; min-height: 100vh; }
+            .funnel-header { padding: 14px 18px; }
             .funnel-nav { display: none; }
-            .funnel-main { padding: 92px 16px 48px; }
-            .funnel-card { padding: 26px 20px; }
-            .funnel-recap { grid-template-columns: 1fr; }
+            .funnel-main { height: auto; min-height: 100vh; padding: 80px 16px 76px; overflow: visible; }
+            .funnel-card { padding: 24px 18px; }
+            .funnel-recap { grid-template-columns: 1fr 1fr; }
             .funnel-form-grid { grid-template-columns: 1fr; }
-            .funnel-footer { padding: 22px 20px; justify-content: center; text-align: center; }
+            .funnel-footer { padding: 12px 18px; justify-content: center; text-align: center; }
         }
     </style>
 </head>
@@ -1237,35 +1262,37 @@
 
             <!-- SECTION 6: Matched Presentation Video + Discovery Booking Form -->
             <section class="funnel-step" id="step-6" data-step="6">
-                <p class="funnel-eyebrow">Your Recommended Solution</p>
-                <h2 class="funnel-heading" id="matchedVideoHeading">Recommended for your business</h2>
-                <p class="funnel-subtext" id="matchedVideoDesc">Based on your answers, here&rsquo;s how The White Ravens solves your primary growth bottleneck.</p>
+                <div class="step6-video-view">
+                    <p class="funnel-eyebrow">Your Recommended Solution</p>
+                    <h2 class="funnel-heading" id="matchedVideoHeading">Recommended for your business</h2>
+                    <p class="funnel-subtext" id="matchedVideoDesc">Based on your answers, here&rsquo;s how The White Ravens solves your primary growth bottleneck.</p>
 
-                <div class="funnel-video-frame">
-                    <video id="matchedVideo" controls playsinline preload="metadata"></video>
-                    <span class="funnel-video-badge" id="matchedVideoBadge">Tailored Presentation</span>
+                    <div class="funnel-video-frame">
+                        <video id="matchedVideo" controls playsinline preload="metadata"></video>
+                        <span class="funnel-video-badge" id="matchedVideoBadge">Tailored Presentation</span>
+                    </div>
+
+                    <!-- Recap of user selections -->
+                    <div class="funnel-recap" id="funnelRecap"></div>
+
+                    <div class="funnel-actions is-center" id="bookCtaRow">
+                        <button type="button" class="funnel-btn-secondary" data-prev="5">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Edit Answers</span>
+                        </button>
+                        <button type="button" class="funnel-btn-primary" id="revealBookingBtn">
+                            <span>Book a Discovery Call</span>
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Recap of user selections -->
-                <div class="funnel-recap" id="funnelRecap"></div>
-
-                <div class="funnel-actions is-center" id="bookCtaRow">
-                    <button type="button" class="funnel-btn-secondary" data-prev="5">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span>Edit Answers</span>
-                    </button>
-                    <button type="button" class="funnel-btn-primary" id="revealBookingBtn">
-                        <span>Book a Discovery Call</span>
-                        <i class="fa-solid fa-calendar-check"></i>
-                    </button>
-                </div>
-
-                <!-- Lead Capture Form -->
+                <!-- Lead Capture Form (swaps cleanly in place inside 100vh) -->
                 <div class="funnel-booking-wrap" id="bookingFormWrap">
                     <div class="funnel-card funnel-card-wide">
                         <div class="funnel-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
                         <p class="funnel-eyebrow">Final Step</p>
-                        <h3 class="funnel-heading" style="font-size: clamp(24px, 3vw, 34px);">Book Your Discovery Call</h3>
+                        <h3 class="funnel-heading" style="font-size: clamp(24px, 2.8vw, 32px);">Book Your Discovery Call</h3>
                         <p class="funnel-subtext">Drop your details below. We&rsquo;ll receive all of your selected answers and follow up directly.</p>
 
                         <form id="funnelLeadForm" action="funnel.php" method="post" novalidate>
@@ -1291,9 +1318,9 @@
                             <p class="funnel-error" id="error-step-6"></p>
 
                             <div class="funnel-actions">
-                                <button type="button" class="funnel-btn-secondary" data-prev="5">
+                                <button type="button" class="funnel-btn-secondary" id="backToVideoBtn">
                                     <i class="fa-solid fa-arrow-left"></i>
-                                    <span>Back</span>
+                                    <span>Back to Video</span>
                                 </button>
                                 <button type="submit" class="funnel-btn-primary" id="submitLeadBtn">
                                     <span>Book My Discovery Call</span>
@@ -1383,7 +1410,9 @@
             const progressLabel = document.getElementById("progressLabel");
             const progressFill = document.getElementById("progressFill");
             const introVideo = document.getElementById("introVideo");
+            const introVideoWrap = document.querySelector(".funnel-bg-video-wrap");
             const matchedVideo = document.getElementById("matchedVideo");
+            let hideVideoTimer = null;
 
             function goToStep(stepNum) {
                 document.querySelectorAll(".funnel-step").forEach(el => {
@@ -1392,22 +1421,33 @@
                 progressLabel.textContent = "Step " + stepNum + " of " + totalSteps;
                 progressFill.style.width = ((stepNum / totalSteps) * 100).toFixed(2) + "%";
 
-                // Step 1: full sharp video. Steps 2–6: softly blurred & dimmed ambient backdrop
+                // Step 1: full sharp video. Steps 2–6: fade out, pause & hide video completely for zero lag
                 const isIntro = stepNum === 1;
                 document.body.classList.toggle("is-intro-step", isIntro);
                 document.body.classList.toggle("is-funnel-blurred", !isIntro);
+                document.body.classList.toggle("is-step-6", stepNum === 6);
+                if (stepNum !== 6) {
+                    const step6 = document.getElementById("step-6");
+                    if (step6) step6.classList.remove("is-booking-open");
+                    const bw = document.getElementById("bookingFormWrap");
+                    if (bw) bw.classList.remove("is-visible");
+                }
 
-                if (introVideo) {
-                    if (!isIntro) {
+                if (introVideo && introVideoWrap) {
+                    clearTimeout(hideVideoTimer);
+                    if (isIntro) {
+                        introVideoWrap.classList.remove("is-off");
+                        requestAnimationFrame(() => introVideoWrap.classList.remove("is-hidden"));
+                        introVideo.play().catch(() => {});
+                    } else {
                         introVideo.muted = true;
                         soundIcon.className = "fa-solid fa-volume-xmark";
                         soundText.textContent = "Unmute";
-                    }
-                    // Keep gently looping in background on Steps 2–5, pause on Step 6 so matched video gets focus
-                    if (stepNum === 6) {
-                        introVideo.pause();
-                    } else {
-                        introVideo.play().catch(() => {});
+                        introVideoWrap.classList.add("is-hidden");
+                        hideVideoTimer = setTimeout(() => {
+                            introVideo.pause();
+                            introVideoWrap.classList.add("is-off");
+                        }, 560);
                     }
                 }
                 if (stepNum !== 6 && matchedVideo) {
@@ -1715,14 +1755,18 @@
                 matchedVideo.play().catch(() => {});
             });
 
-            // Reveal Booking Form on Step 6 CTA
+            // Swap cleanly between Step 6 Video View and Discovery Booking Form inside 100vh
+            const step6Section = document.getElementById("step-6");
             const bookingWrap = document.getElementById("bookingFormWrap");
-            const bookCtaRow = document.getElementById("bookCtaRow");
             document.getElementById("revealBookingBtn").addEventListener("click", () => {
+                if (matchedVideo) matchedVideo.pause();
+                step6Section.classList.add("is-booking-open");
                 bookingWrap.classList.add("is-visible");
-                bookCtaRow.style.display = "none";
-                bookingWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-                setTimeout(() => document.getElementById("leadName").focus(), 350);
+                setTimeout(() => document.getElementById("leadName").focus(), 200);
+            });
+            document.getElementById("backToVideoBtn").addEventListener("click", () => {
+                bookingWrap.classList.remove("is-visible");
+                step6Section.classList.remove("is-booking-open");
             });
 
             // Submit Lead + All Answers to funnel.php (Info@thewhiteravens.com)
