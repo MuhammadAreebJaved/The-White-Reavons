@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>The White Ravens - Growth Funnel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tell us about your business and watch a tailored growth presentation from The White Ravens." />
+    <meta name="author" content="The White Ravens">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/ico" href="favicon.ico" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="style.css" rel="stylesheet" />
+    <link href="css/all.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            background: #020203;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: auto;
+            min-height: 100vh;
+        }
+        * { box-sizing: border-box; }
+
+        /* Fullscreen Persistent Intro Video Backdrop */
+        .funnel-bg-video-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background: #020203;
+            pointer-events: none;
+        }
+        .funnel-bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: blur(0px) brightness(1);
+            opacity: 1;
+            transform: scale(1);
+            transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: filter, opacity, transform;
+        }
+        body.is-funnel-blurred .funnel-bg-video {
+            filter: blur(20px) brightness(0.48) saturate(1.12);
+            opacity: 0.38;
+            transform: scale(1.08);
+        }
+        .funnel-bg-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 32%, rgba(0,0,0,0.18) 68%, rgba(0,0,0,0.72) 100%);
+            transition: opacity 0.7s ease;
+        }
+        body.is-funnel-blurred .funnel-bg-scrim {
+            background: linear-gradient(180deg, rgba(2,2,3,0.58) 0%, rgba(2,2,3,0.45) 50%, rgba(2,2,3,0.72) 100%);
+        }
+
+        /* Pure Obsidian + Diagonal Volumetric Orange Spotlight Beams */
+        .funnel-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 65% 55% at 88% -6%, rgba(254,106,1,0.38) 0%, rgba(254,106,1,0.14) 38%, transparent 70%),
+                radial-gradient(ellipse 50% 45% at 15% 105%, rgba(254,106,1,0.16) 0%, rgba(180,60,0,0.06) 45%, transparent 72%);
+            opacity: 0.25;
+            transition: opacity 0.85s ease;
+        }
+        body.is-funnel-blurred .funnel-ambient {
+            opacity: 1;
+        }
+        /* Sweeping diagonal studio light beams (matching reference rays, in orange) */
+        .funnel-beam {
+            position: absolute;
+            top: -32vh;
+            right: 4vw;
+            height: 145vh;
+            transform-origin: top right;
+            filter: blur(42px);
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
+        }
+        .funnel-beam-1 {
+            width: 240px;
+            background: linear-gradient(180deg, rgba(255,155,80,0.48) 0%, rgba(254,106,1,0.22) 40%, rgba(254,106,1,0.04) 75%, transparent 100%);
+            transform: rotate(36deg) translateX(0);
+            animation: beamSway1 14s ease-in-out infinite alternate;
+        }
+        .funnel-beam-2 {
+            width: 140px;
+            right: 16vw;
+            background: linear-gradient(180deg, rgba(255,190,130,0.34) 0%, rgba(254,106,1,0.16) 38%, transparent 82%);
+            transform: rotate(34deg) translateX(0);
+            animation: beamSway2 18s ease-in-out infinite alternate;
+        }
+        .funnel-beam-3 {
+            width: 420px;
+            right: -6vw;
+            filter: blur(90px);
+            background: linear-gradient(180deg, rgba(254,106,1,0.34) 0%, rgba(220,72,0,0.12) 48%, transparent 86%);
+            transform: rotate(38deg) translateX(0);
+            animation: beamSway1 22s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes beamSway1 {
+            0%   { transform: rotate(35deg) translateX(-18px); opacity: 0.85; }
+            100% { transform: rotate(39deg) translateX(26px);  opacity: 1; }
+        }
+        @keyframes beamSway2 {
+            0%   { transform: rotate(32deg) translateX(10px);  opacity: 0.6; }
+            100% { transform: rotate(37deg) translateX(-24px); opacity: 0.92; }
+        }
+
+        /* Interactive Flying White Ravens Flock Layer (Background Plane — Behind Option Cards) */
+        .raven-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .white-raven {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            will-change: transform;
+            filter: drop-shadow(0 6px 20px rgba(255,255,255,0.26));
+            transition: filter 0.25s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .white-raven img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+        }
+        .white-raven:hover {
+            filter: drop-shadow(0 0 18px rgba(254,106,1,0.68)) drop-shadow(0 6px 18px rgba(255,255,255,0.42));
+        }
+        .white-raven.is-excited {
+            filter: drop-shadow(0 0 26px rgba(254,106,1,0.92)) drop-shadow(0 0 12px rgba(255,255,255,0.72));
+        }
+        .white-raven.raven-xl  { width: 98px; opacity: 0.96; }
+        .white-raven.raven-lg  { width: 78px; opacity: 0.9; }
+        .white-raven.raven-md  { width: 66px; opacity: 0.82; }
+        .white-raven.raven-sm  { width: 54px; opacity: 0.68; }
+        .white-raven.raven-xs  { width: 42px; opacity: 0.52; }
+        .white-raven.raven-far { width: 34px; opacity: 0.4; }
+        .white-raven .raven-wing-pulse {
+            transform-origin: 50% 55%;
+            animation: ravenGlidePulse 0.85s ease-in-out infinite;
+        }
+        .white-raven.is-excited .raven-wing-pulse {
+            animation-duration: 0.26s;
+        }
+        @keyframes ravenGlidePulse {
+            0%, 100% { transform: scaleY(1) scaleX(1); }
+            50%      { transform: scaleY(0.84) scaleX(1.04); }
+        }
+
+        .raven-feather {
+            position: fixed;
+            width: 10px;
+            height: 4px;
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 41;
+            will-change: transform, opacity;
+        }
+        .raven-whisper {
+            position: fixed;
+            z-index: 42;
+            pointer-events: none;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #FFFFFF;
+            background: rgba(15,15,22,0.72);
+            border: 1px solid rgba(254,106,1,0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            white-space: nowrap;
+            transform: translate(-50%, -130%);
+            animation: whisperPop 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes whisperPop {
+            0%   { opacity: 0; transform: translate(-50%, -90%) scale(0.9); }
+            15%  { opacity: 1; transform: translate(-50%, -140%) scale(1); }
+            80%  { opacity: 1; transform: translate(-50%, -180%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -215%) scale(0.96); }
+        }
+
+        @media (max-width: 768px) {
+            .white-raven.raven-xl { width: 68px; }
+            .white-raven.raven-lg { width: 56px; }
+            .white-raven.raven-md { width: 48px; }
+            .white-raven.raven-sm,
+            .white-raven.raven-xs,
+            .white-raven.raven-far { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .funnel-beam, .raven-wing-pulse { animation: none !important; }
+        }
+
+        /* Minimal Matching Site Header */
+        .funnel-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            padding: 20px 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 65%, rgba(0,0,0,0) 100%);
+            backdrop-filter: blur(8px);
+        }
+        .funnel-header img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+        .funnel-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .funnel-nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s ease;
+        }
+        .funnel-nav a:hover { color: #FFFFFF; }
+        .funnel-header-cta {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 999px;
+            transition: border-color 0.2s, background 0.2s, color 0.2s;
+        }
+        .funnel-header-cta:hover {
+            background: #FFFFFF;
+            color: #000000;
+            border-color: #FFFFFF;
+        }
+
+        /* Funnel Shell — Distinct Foreground Layer Above Aurora & Ravens */
+        .funnel-main {
+            min-height: 100vh;
+            padding: 112px 24px 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .funnel-shell {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            pointer-events: auto;
+        }
+
+        /* Fullscreen Intro Step Bottom Controls (Direct Viewport Fixed) */
+        .intro-bottom-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 42px;
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 0 24px;
+            pointer-events: auto;
+        }
+        body.is-intro-step .intro-bottom-bar {
+            display: flex;
+        }
+        body.is-intro-step {
+            overflow: hidden;
+        }
+        body.is-intro-step .funnel-main {
+            padding: 0;
+            min-height: 100vh;
+        }
+        body.is-intro-step .funnel-footer,
+        body.is-intro-step .funnel-progress-wrap {
+            display: none;
+        }
+        .intro-sound-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(12,12,16,0.68);
+            color: #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.24);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .intro-sound-pill:hover {
+            background: rgba(254,106,1,0.85);
+            border-color: #FE6A01;
+        }
+        body.is-intro-step .funnel-progress-wrap,
+        body.is-intro-step .funnel-footer {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .funnel-progress-wrap,
+        .funnel-footer {
+            transition: opacity 0.45s ease;
+        }
+
+        /* Progress Bar */
+        .funnel-progress-wrap {
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .funnel-progress-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            white-space: nowrap;
+        }
+        .funnel-progress-track {
+            flex: 1;
+            height: 3px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .funnel-progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: #FE6A01;
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Step Panels */
+        .funnel-step {
+            display: none;
+            animation: stepEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .funnel-step.is-active {
+            display: block;
+        }
+        @keyframes stepEnter {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .funnel-eyebrow {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #FE6A01;
+            margin: 0 0 12px;
+        }
+        .funnel-heading {
+            font-size: clamp(26px, 3.4vw, 38px);
+            font-weight: 600;
+            line-height: 1.16;
+            letter-spacing: -0.025em;
+            margin: 0 0 10px;
+            color: #FFFFFF;
+        }
+        .funnel-subtext {
+            font-size: 14px;
+            line-height: 1.58;
+            color: rgba(255,255,255,0.62);
+            margin: 0 0 28px;
+            max-width: 560px;
+        }
+        .funnel-card .funnel-eyebrow,
+        .funnel-card .funnel-heading,
+        .funnel-card .funnel-subtext {
+            text-align: center;
+        }
+        .funnel-card .funnel-subtext {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .funnel-card-icon {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.06);
+            border: 1px dashed rgba(255,255,255,0.38);
+            color: #FFFFFF;
+            font-size: 14px;
+        }
+
+        /* Video Container */
+        .funnel-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0B0B0D;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+            margin-bottom: 28px;
+        }
+        .funnel-video-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #000000;
+        }
+        .funnel-video-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.72);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(8px);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FE6A01;
+            pointer-events: none;
+        }
+        .funnel-sound-btn {
+            position: absolute;
+            bottom: 56px;
+            right: 16px;
+            background: rgba(0,0,0,0.78);
+            color: #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .funnel-sound-btn:hover {
+            background: #FE6A01;
+            border-color: #FE6A01;
+        }
+
+        /* Question Card — Sleek Matte Smoked-Glass Modal (matching reference) */
+        .funnel-card {
+            max-width: 560px;
+            margin: 0 auto;
+            background:
+                radial-gradient(ellipse 90% 60% at 88% 0%, rgba(254,106,1,0.16) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 50% at 100% 6%, rgba(255,255,255,0.12) 0%, transparent 55%),
+                linear-gradient(165deg, rgba(36,35,38,0.86) 0%, rgba(20,20,22,0.88) 55%, rgba(18,18,20,0.92) 100%);
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 30px;
+            padding: 44px 40px 38px;
+            backdrop-filter: blur(28px) saturate(140%);
+            -webkit-backdrop-filter: blur(28px) saturate(140%);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.22),
+                inset -1px 0 0 rgba(254,106,1,0.16),
+                0 38px 96px rgba(0,0,0,0.85);
+        }
+        .funnel-card.funnel-card-wide {
+            max-width: 680px;
+        }
+
+        /* Custom Dropdown & Inputs */
+        .funnel-field {
+            margin-bottom: 20px;
+        }
+        .funnel-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+        /* Custom Smoked-Glass Dropdown */
+        .funnel-select-wrap {
+            position: relative;
+        }
+        .funnel-select-wrap > select.funnel-select {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .cselect-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            background: rgba(255,255,255,0.085);
+            color: rgba(255,255,255,0.48);
+            border: 1px solid rgba(255,255,255,0.11);
+            border-radius: 14px;
+            padding: 15px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+        }
+        .cselect-trigger.has-value {
+            color: #FFFFFF;
+        }
+        .cselect-trigger:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.22);
+        }
+        .cselect-trigger.is-open,
+        .cselect-trigger:focus-visible {
+            border-color: rgba(254,106,1,0.8);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 3px rgba(254,106,1,0.18);
+        }
+        .cselect-value {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .cselect-chevron {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #FE6A01;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+        }
+        .cselect-trigger.is-open .cselect-chevron {
+            transform: rotate(180deg);
+            background: rgba(254,106,1,0.18);
+        }
+        .cselect-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            z-index: 60;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 8px;
+            border-radius: 16px;
+            background:
+                radial-gradient(ellipse 90% 55% at 92% 0%, rgba(254,106,1,0.16) 0%, transparent 60%),
+                rgba(18,18,22,0.96);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 24px 64px rgba(0,0,0,0.85);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px) scale(0.98);
+            transform-origin: top center;
+            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.2) transparent;
+        }
+        .cselect-menu.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        .cselect-menu::-webkit-scrollbar { width: 6px; }
+        .cselect-menu::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 999px;
+        }
+        .cselect-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            padding: 12px 14px;
+            color: rgba(255,255,255,0.88);
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .cselect-option:hover,
+        .cselect-option.is-focused {
+            background: rgba(255,255,255,0.08);
+            color: #FFFFFF;
+        }
+        .cselect-option.is-selected {
+            background: rgba(254,106,1,0.14);
+            border-color: rgba(254,106,1,0.38);
+            color: #FFFFFF;
+        }
+        .cselect-opt-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .cselect-opt-title {
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+        .cselect-opt-desc {
+            font-size: 12px;
+            line-height: 1.38;
+            color: rgba(255,255,255,0.52);
+        }
+        .cselect-check {
+            flex-shrink: 0;
+            font-size: 12px;
+            color: #FE6A01;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .cselect-option.is-selected .cselect-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* Ensure dropdown menus always sit cleanly above card footer buttons */
+        .funnel-field {
+            position: relative;
+        }
+        .funnel-field.has-open-select {
+            z-index: 50;
+        }
+        .funnel-card.has-open-select {
+            position: relative;
+            z-index: 40;
+            overflow: visible;
+        }
+        .funnel-select,
+        .funnel-input {
+            width: 100%;
+            background: rgba(255,255,255,0.09);
+            color: #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 15px 44px 15px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+        }
+        .funnel-input {
+            padding-right: 18px;
+        }
+        .funnel-select:focus,
+        .funnel-input:focus {
+            border-color: rgba(254,106,1,0.75);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 3px rgba(254,106,1,0.18);
+        }
+        .funnel-input {
+            color: #FFFFFF !important;
+            background: rgba(255,255,255,0.09) !important;
+        }
+        .funnel-input:focus {
+            background: rgba(255,255,255,0.12) !important;
+        }
+        .funnel-input::placeholder {
+            color: rgba(255,255,255,0.42) !important;
+            opacity: 1 !important;
+        }
+        .funnel-input:focus::placeholder {
+            color: rgba(255,255,255,0.38) !important;
+        }
+        .funnel-select option {
+            background: #141418;
+            color: #FFFFFF;
+            padding: 12px;
+        }
+        .funnel-other-wrap {
+            display: none;
+            margin-top: 14px;
+            animation: stepEnter 0.25s ease forwards;
+        }
+        .funnel-other-wrap.is-visible {
+            display: block;
+        }
+
+        /* Stage Option Cards (Step 3 — No Dropdown) */
+        .funnel-stage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .funnel-stage-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.075);
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.22s, background 0.22s, transform 0.22s, box-shadow 0.22s;
+        }
+        .funnel-stage-card:hover {
+            border-color: rgba(255,255,255,0.28);
+            background: rgba(255,255,255,0.11);
+            transform: translateY(-1px);
+        }
+        .funnel-stage-card.is-selected {
+            border-color: rgba(254,106,1,0.85);
+            background: rgba(254,106,1,0.14);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 8px 24px rgba(254,106,1,0.16);
+        }
+        .funnel-stage-radio {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            margin-top: 3px;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+        .funnel-stage-card.is-selected .funnel-stage-radio {
+            border-color: #FE6A01;
+        }
+        .funnel-stage-card.is-selected .funnel-stage-radio::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: #FE6A01;
+        }
+        .funnel-stage-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin: 0 0 4px;
+        }
+        .funnel-stage-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.66);
+            margin: 0;
+        }
+
+        /* Actions & Buttons */
+        .funnel-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .funnel-actions.is-center {
+            justify-content: center;
+        }
+        /* Primary White Pill Button (signature contrast from reference) */
+        .funnel-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #FFFFFF;
+            color: #0B0B0D;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 26px rgba(255,255,255,0.12);
+        }
+        .funnel-btn-primary:hover {
+            background: #FE6A01;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(254,106,1,0.35);
+        }
+        .funnel-btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .funnel-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.075);
+            color: rgba(255,255,255,0.82);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 13px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+        .funnel-btn-secondary:hover {
+            color: #FFFFFF;
+            background: rgba(255,255,255,0.13);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .funnel-error {
+            color: #FF8C66;
+            font-size: 13px;
+            margin: 10px 0 0;
+            min-height: 20px;
+        }
+
+        /* Section 6 Recap Chips & Booking Form */
+        .funnel-recap {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 0 0 28px;
+        }
+        .funnel-recap-item {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.11);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 15px 18px;
+        }
+        .funnel-recap-key {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FE6A01;
+            margin-bottom: 4px;
+        }
+        .funnel-recap-val {
+            font-size: 13px;
+            line-height: 1.45;
+            color: rgba(255,255,255,0.9);
+        }
+        .funnel-booking-wrap {
+            display: none;
+            margin-top: 32px;
+            animation: stepEnter 0.35s ease forwards;
+        }
+        .funnel-booking-wrap.is-visible {
+            display: block;
+        }
+        .funnel-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .funnel-form-grid .full {
+            grid-column: 1 / -1;
+        }
+        .funnel-status {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            display: none;
+        }
+        .funnel-status.is-success {
+            display: block;
+            background: rgba(39, 174, 96, 0.14);
+            border: 1px solid rgba(39, 174, 96, 0.45);
+            color: #D6FFE7;
+        }
+        .funnel-status.is-error {
+            display: block;
+            background: rgba(254, 106, 1, 0.12);
+            border: 1px solid rgba(254, 106, 1, 0.45);
+            color: #FFD7BF;
+        }
+
+        /* Footer */
+        .funnel-footer {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            padding: 28px 44px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+            flex-wrap: wrap;
+        }
+        .funnel-footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .funnel-footer a:hover { color: #FE6A01; }
+
+        @media (max-width: 768px) {
+            .funnel-header { padding: 16px 20px; }
+            .funnel-nav { display: none; }
+            .funnel-main { padding: 92px 16px 48px; }
+            .funnel-card { padding: 26px 20px; }
+            .funnel-recap { grid-template-columns: 1fr; }
+            .funnel-form-grid { grid-template-columns: 1fr; }
+            .funnel-footer { padding: 22px 20px; justify-content: center; text-align: center; }
+        }
+    </style>
+</head>
+<body class="is-intro-step">
+
+    <!-- Fullscreen Intro Video (stays behind Steps 2–6 blurred & dimmed) -->
+    <div class="funnel-bg-video-wrap" aria-hidden="true">
+        <video id="introVideo" class="funnel-bg-video" src="videos/funnel/intro.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <div class="funnel-bg-scrim" aria-hidden="true"></div>
+
+    <!-- Obsidian + Diagonal Volumetric Orange Light Beams -->
+    <div class="funnel-ambient" aria-hidden="true">
+        <div class="funnel-beam funnel-beam-1"></div>
+        <div class="funnel-beam funnel-beam-2"></div>
+        <div class="funnel-beam funnel-beam-3"></div>
+    </div>
+
+    <!-- Interactive White Raven Flock (7 Flying Ravens Behind Option Section) -->
+    <div class="raven-layer" aria-hidden="false">
+        <div class="white-raven raven-xl" id="raven1" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Flying white raven">
+        </div>
+        <div class="white-raven raven-lg" id="raven2" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Flying white raven" style="animation-delay: 0.22s;">
+        </div>
+        <div class="white-raven raven-md" id="raven3" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Flying white raven" style="animation-delay: 0.45s;">
+        </div>
+        <div class="white-raven raven-md" id="raven4" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Flying white raven" style="animation-delay: 0.65s;">
+        </div>
+        <div class="white-raven raven-sm" id="raven5" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Flying white raven" style="animation-delay: 0.12s;">
+        </div>
+        <div class="white-raven raven-xs" id="raven6" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Distant white raven" style="animation-delay: 0.38s;">
+        </div>
+        <div class="white-raven raven-far" id="raven7" role="button" tabindex="0" aria-label="Interactive White Raven — click me" title="Click the raven">
+            <img class="raven-wing-pulse" src="images/ravens/raven-fly.png" alt="Distant white raven" style="animation-delay: 0.72s;">
+        </div>
+    </div>
+
+    <header class="funnel-header">
+        <a href="index.html" aria-label="The White Ravens Home">
+            <img src="images/logo-white.png" alt="The White Ravens Logo">
+        </a>
+        <nav class="funnel-nav" aria-label="Main Navigation">
+            <a href="index.html">Services</a>
+            <a href="index-highlights.html">Portfolio</a>
+            <a href="about.html">Who We Are</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+        <a class="funnel-header-cta" href="contact.html">Contact Us</a>
+    </header>
+
+    <!-- Step 1 Fullscreen Intro Bottom CTA Bar (Direct child of body so transform never traps position:fixed) -->
+    <div class="intro-bottom-bar" id="introBottomBar">
+        <button type="button" class="funnel-btn-primary" id="startFunnelBtn">
+            <span>Get My Custom Plan</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button type="button" class="intro-sound-pill" id="toggleIntroSound" aria-label="Toggle video sound">
+            <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
+            <span id="soundText">Unmute</span>
+        </button>
+    </div>
+
+    <main class="funnel-main">
+        <div class="funnel-shell">
+
+            <!-- Progress -->
+            <div class="funnel-progress-wrap" aria-live="polite">
+                <span class="funnel-progress-label" id="progressLabel">Step 1 of 6</span>
+                <div class="funnel-progress-track">
+                    <div class="funnel-progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: Fullscreen Intro Video (controlled by fixed bottom bar) -->
+            <section class="funnel-step is-active" id="step-1" data-step="1"></section>
+
+            <!-- SECTION 2: Industry / Niche (Dropdown + Other) -->
+            <section class="funnel-step" id="step-2" data-step="2">
+                <div class="funnel-card">
+                    <div class="funnel-card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <p class="funnel-eyebrow">Question 01</p>
+                    <h2 class="funnel-heading">What&rsquo;s Your Industry / Niche?</h2>
+                    <p class="funnel-subtext">Select the option that best matches your business so we can tailor your strategy.</p>
+
+                    <div class="funnel-field">
+                        <label class="funnel-label" for="industrySelect">Industry / Niche</label>
+                        <div class="funnel-select-wrap">
+                            <select class="funnel-select" id="industrySelect">
+                                <option value="" selected disabled>Choose your industry...</option>
+                                <option value="Ecommerce &amp; D2C Retail">Ecommerce &amp; D2C Retail</option>
+                                <option value="Real Estate &amp; Property Development">Real Estate &amp; Property Development</option>
+                                <option value="Healthcare, Aesthetics &amp; Wellness (Clinics, Med Spas, Supplements)">Healthcare, Aesthetics &amp; Wellness (Clinics, Med Spas, Supplements)</option>
+                                <option value="Home &amp; Local Trade Services (HVAC, Solar, Roofing, Plumbing, etc.)">Home &amp; Local Trade Services (HVAC, Solar, Roofing, Plumbing, etc.)</option>
+                                <option value="Legal &amp; Professional Services (Law Firms, Insurance)">Legal &amp; Professional Services (Law Firms, Insurance)</option>
+                                <option value="Coaching, B2B Consulting &amp; EdTech">Coaching, B2B Consulting &amp; EdTech</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="funnel-other-wrap" id="industryOtherWrap">
+                            <label class="funnel-label" for="industryOther">Please specify your industry</label>
+                            <input type="text" class="funnel-input" id="industryOther" placeholder="e.g., Hospitality, SaaS, Automotive...">
+                        </div>
+                        <p class="funnel-error" id="error-step-2"></p>
+                    </div>
+
+                    <div class="funnel-actions">
+                        <button type="button" class="funnel-btn-secondary" data-prev="1">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                        <button type="button" class="funnel-btn-primary" id="nextStep2">
+                            <span>Continue</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Business Stage (3 Direct Options — No Dropdown) -->
+            <section class="funnel-step" id="step-3" data-step="3">
+                <div class="funnel-card">
+                    <div class="funnel-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <p class="funnel-eyebrow">Question 02</p>
+                    <h2 class="funnel-heading">What Stage Is Your Business Currently In?</h2>
+                    <p class="funnel-subtext">Pick the stage that best describes where your company stands today.</p>
+
+                    <div class="funnel-stage-grid" role="radiogroup" aria-label="Business Stage">
+                        <button type="button" class="funnel-stage-card" data-stage="Early-Stage / Startup — Building brand foundation &amp; getting initial traction">
+                            <span class="funnel-stage-radio" aria-hidden="true"></span>
+                            <div>
+                                <p class="funnel-stage-title">Early-Stage / Startup</p>
+                                <p class="funnel-stage-desc">Building brand foundation &amp; getting initial traction</p>
+                            </div>
+                        </button>
+                        <button type="button" class="funnel-stage-card" data-stage="Growing / Scaling Business — Generating steady revenue, ready to scale faster">
+                            <span class="funnel-stage-radio" aria-hidden="true"></span>
+                            <div>
+                                <p class="funnel-stage-title">Growing / Scaling Business</p>
+                                <p class="funnel-stage-desc">Generating steady revenue, ready to scale faster</p>
+                            </div>
+                        </button>
+                        <button type="button" class="funnel-stage-card" data-stage="Established / Enterprise — Strong market presence, looking to optimize, automate &amp; dominate">
+                            <span class="funnel-stage-radio" aria-hidden="true"></span>
+                            <div>
+                                <p class="funnel-stage-title">Established / Enterprise</p>
+                                <p class="funnel-stage-desc">Strong market presence, looking to optimize, automate &amp; dominate</p>
+                            </div>
+                        </button>
+                    </div>
+                    <p class="funnel-error" id="error-step-3"></p>
+
+                    <div class="funnel-actions">
+                        <button type="button" class="funnel-btn-secondary" data-prev="2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                        <button type="button" class="funnel-btn-primary" id="nextStep3">
+                            <span>Continue</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Growth Bottleneck (Dropdown + Other — Determines Video!) -->
+            <section class="funnel-step" id="step-4" data-step="4">
+                <div class="funnel-card">
+                    <div class="funnel-card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <p class="funnel-eyebrow">Question 03</p>
+                    <h2 class="funnel-heading">What&rsquo;s Holding Your Growth Back Right Now?</h2>
+                    <p class="funnel-subtext">Your answer selects the exact solution presentation we&rsquo;ll show you next.</p>
+
+                    <div class="funnel-field">
+                        <label class="funnel-label" for="bottleneckSelect">Primary Bottleneck</label>
+                        <div class="funnel-select-wrap">
+                            <select class="funnel-select" id="bottleneckSelect">
+                                <option value="" selected disabled>Choose what&rsquo;s holding you back...</option>
+                                <option value="leads">Inconsistent or Low-Quality Leads &mdash; Ads aren&rsquo;t converting or sales pipeline is dry</option>
+                                <option value="cro">Low Website Conversion Rate &mdash; Getting traffic, but visitors aren&rsquo;t booking or buying</option>
+                                <option value="brand">Weak Brand Presence &amp; Content &mdash; Struggling to stand out on social media</option>
+                                <option value="crm">Manual Processes &amp; Slow Follow-Ups &mdash; No CRM or AI automation in place</option>
+                                <option value="adspend">High Ad Spend, Low ROI &mdash; Wasting budget on Meta, Google, or TikTok ads</option>
+                                <option value="seo">Low Search Visibility (SEO) &mdash; Hard for customers to find us on Google</option>
+                                <option value="overhaul">Need a Complete Digital Overhaul &mdash; Looking for an all-in-one growth partner</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="funnel-other-wrap" id="bottleneckOtherWrap">
+                            <label class="funnel-label" for="bottleneckOther">Tell us what&rsquo;s holding growth back</label>
+                            <input type="text" class="funnel-input" id="bottleneckOther" placeholder="Briefly describe your challenge...">
+                        </div>
+                        <p class="funnel-error" id="error-step-4"></p>
+                    </div>
+
+                    <div class="funnel-actions">
+                        <button type="button" class="funnel-btn-secondary" data-prev="3">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                        <button type="button" class="funnel-btn-primary" id="nextStep4">
+                            <span>Continue</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: 90-Day Primary Goal (Dropdown + Other) -->
+            <section class="funnel-step" id="step-5" data-step="5">
+                <div class="funnel-card">
+                    <div class="funnel-card-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <p class="funnel-eyebrow">Question 04</p>
+                    <h2 class="funnel-heading">What Is Your Primary Goal for the Next 90 Days?</h2>
+                    <p class="funnel-subtext">Almost there &mdash; pick the outcome that matters most over the next quarter.</p>
+
+                    <div class="funnel-field">
+                        <label class="funnel-label" for="goalSelect">90-Day Goal</label>
+                        <div class="funnel-select-wrap">
+                            <select class="funnel-select" id="goalSelect">
+                                <option value="" selected disabled>Choose your 90-day goal...</option>
+                                <option value="Scale Monthly Revenue &amp; Online Sales">Scale Monthly Revenue &amp; Online Sales</option>
+                                <option value="Generate Consistent, High-Ticket Qualified Leads">Generate Consistent, High-Ticket Qualified Leads</option>
+                                <option value="Launch a High-Converting Website / Landing Page Funnel">Launch a High-Converting Website / Landing Page Funnel</option>
+                                <option value="Automate Lead Follow-Ups &amp; Sales (CRM &amp; AI Automation)">Automate Lead Follow-Ups &amp; Sales (CRM &amp; AI Automation)</option>
+                                <option value="Build a Strong Brand Identity &amp; Viral Content Engine">Build a Strong Brand Identity &amp; Viral Content Engine</option>
+                                <option value="Expand Into a New Market or Launch a New Product">Expand Into a New Market or Launch a New Product</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="funnel-other-wrap" id="goalOtherWrap">
+                            <label class="funnel-label" for="goalOther">Describe your 90-day goal</label>
+                            <input type="text" class="funnel-input" id="goalOther" placeholder="What would make the next 90 days a win?">
+                        </div>
+                        <p class="funnel-error" id="error-step-5"></p>
+                    </div>
+
+                    <div class="funnel-actions">
+                        <button type="button" class="funnel-btn-secondary" data-prev="4">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                        <button type="button" class="funnel-btn-primary" id="nextStep5">
+                            <span>Watch My Tailored Presentation</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Matched Presentation Video + Discovery Booking Form -->
+            <section class="funnel-step" id="step-6" data-step="6">
+                <p class="funnel-eyebrow">Your Recommended Solution</p>
+                <h2 class="funnel-heading" id="matchedVideoHeading">Recommended for your business</h2>
+                <p class="funnel-subtext" id="matchedVideoDesc">Based on your answers, here&rsquo;s how The White Ravens solves your primary growth bottleneck.</p>
+
+                <div class="funnel-video-frame">
+                    <video id="matchedVideo" controls playsinline preload="metadata"></video>
+                    <span class="funnel-video-badge" id="matchedVideoBadge">Tailored Presentation</span>
+                </div>
+
+                <!-- Recap of user selections -->
+                <div class="funnel-recap" id="funnelRecap"></div>
+
+                <div class="funnel-actions is-center" id="bookCtaRow">
+                    <button type="button" class="funnel-btn-secondary" data-prev="5">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Edit Answers</span>
+                    </button>
+                    <button type="button" class="funnel-btn-primary" id="revealBookingBtn">
+                        <span>Book a Discovery Call</span>
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </button>
+                </div>
+
+                <!-- Lead Capture Form -->
+                <div class="funnel-booking-wrap" id="bookingFormWrap">
+                    <div class="funnel-card funnel-card-wide">
+                        <div class="funnel-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <p class="funnel-eyebrow">Final Step</p>
+                        <h3 class="funnel-heading" style="font-size: clamp(24px, 3vw, 34px);">Book Your Discovery Call</h3>
+                        <p class="funnel-subtext">Drop your details below. We&rsquo;ll receive all of your selected answers and follow up directly.</p>
+
+                        <form id="funnelLeadForm" action="funnel.php" method="post" novalidate>
+                            <div class="funnel-form-grid">
+                                <div class="funnel-field">
+                                    <label class="funnel-label" for="leadName">Your Name *</label>
+                                    <input type="text" class="funnel-input" id="leadName" name="full_name" placeholder="Full Name" required>
+                                </div>
+                                <div class="funnel-field">
+                                    <label class="funnel-label" for="leadBusiness">Business Name *</label>
+                                    <input type="text" class="funnel-input" id="leadBusiness" name="business_name" placeholder="Company or Brand Name" required>
+                                </div>
+                                <div class="funnel-field">
+                                    <label class="funnel-label" for="leadPhone">Phone / WhatsApp Number *</label>
+                                    <input type="tel" class="funnel-input" id="leadPhone" name="phone" placeholder="e.g., 03090469996" required>
+                                </div>
+                                <div class="funnel-field">
+                                    <label class="funnel-label" for="leadEmail">Email (Optional)</label>
+                                    <input type="email" class="funnel-input" id="leadEmail" name="email" placeholder="you@company.com">
+                                </div>
+                            </div>
+
+                            <p class="funnel-error" id="error-step-6"></p>
+
+                            <div class="funnel-actions">
+                                <button type="button" class="funnel-btn-secondary" data-prev="5">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span>Back</span>
+                                </button>
+                                <button type="submit" class="funnel-btn-primary" id="submitLeadBtn">
+                                    <span>Book My Discovery Call</span>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="funnel-status" id="funnelStatus" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="funnel-footer">
+        <div>2026 &copy; <a href="https://www.thewhiteravens.com/" target="_blank" rel="noopener noreferrer">The White Ravens</a>. All rights reserved.</div>
+        <div>
+            <a href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" target="_blank" rel="noopener noreferrer">Find Us &middot; Instagram (Ig)</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const totalSteps = 6;
+            const state = {
+                industry: "",
+                stage: "",
+                bottleneckKey: "",
+                bottleneckText: "",
+                goal: "",
+                videoTitle: ""
+            };
+
+            const videoMap = {
+                leads: {
+                    src: "videos/funnel/ads-story.mp4",
+                    badge: "Paid Ads & Lead Generation",
+                    title: "Turn Ad Spend Into Qualified Leads",
+                    desc: "See how our performance ad systems build predictable, high-intent lead pipelines."
+                },
+                adspend: {
+                    src: "videos/funnel/ads-story.mp4",
+                    badge: "Performance Marketing",
+                    title: "Stop Wasting Budget & Scale ROI",
+                    desc: "See how we restructure Meta, Google, and TikTok campaigns for profitable growth."
+                },
+                cro: {
+                    src: "videos/funnel/branding.mp4",
+                    badge: "Brand & Conversion",
+                    title: "Build Trust That Converts Visitors",
+                    desc: "See how sharp brand positioning and conversion design turn existing traffic into booked calls and sales."
+                },
+                brand: {
+                    src: "videos/funnel/social-media.mp4",
+                    badge: "Social Media & Content",
+                    title: "Stand Out & Own Your Category",
+                    desc: "See how our social media management and content engine drives consistent brand attention."
+                },
+                seo: {
+                    src: "videos/funnel/social-media.mp4",
+                    badge: "Visibility & Content",
+                    title: "Get Found & Build Organic Authority",
+                    desc: "See how consistent content and digital authority keep your brand visible where buyers search."
+                },
+                crm: {
+                    src: "videos/funnel/crm.mp4",
+                    badge: "AI Automated CRM",
+                    title: "Automate Follow-Ups & Close Faster",
+                    desc: "See how our AI CRM sorts leads automatically, replies in seconds, and books calls without manual chasing."
+                },
+                overhaul: {
+                    src: "videos/funnel/ai-automation.mp4",
+                    badge: "AI Automation & Full Growth",
+                    title: "Your All-In-One Growth Engine",
+                    desc: "See how we unify AI automation, creative systems, and acquisition into one scalable engine."
+                },
+                other: {
+                    src: "videos/funnel/intro.mp4",
+                    badge: "The White Ravens Overview",
+                    title: "Tailored Growth Built Around You",
+                    desc: "Here is our overview presentation. Book a discovery call below so we can map out your custom solution."
+                }
+            };
+
+            const progressLabel = document.getElementById("progressLabel");
+            const progressFill = document.getElementById("progressFill");
+            const introVideo = document.getElementById("introVideo");
+            const matchedVideo = document.getElementById("matchedVideo");
+
+            function goToStep(stepNum) {
+                document.querySelectorAll(".funnel-step").forEach(el => {
+                    el.classList.toggle("is-active", Number(el.dataset.step) === stepNum);
+                });
+                progressLabel.textContent = "Step " + stepNum + " of " + totalSteps;
+                progressFill.style.width = ((stepNum / totalSteps) * 100).toFixed(2) + "%";
+
+                // Step 1: full sharp video. Steps 2–6: softly blurred & dimmed ambient backdrop
+                const isIntro = stepNum === 1;
+                document.body.classList.toggle("is-intro-step", isIntro);
+                document.body.classList.toggle("is-funnel-blurred", !isIntro);
+
+                if (introVideo) {
+                    if (!isIntro) {
+                        introVideo.muted = true;
+                        soundIcon.className = "fa-solid fa-volume-xmark";
+                        soundText.textContent = "Unmute";
+                    }
+                    // Keep gently looping in background on Steps 2–5, pause on Step 6 so matched video gets focus
+                    if (stepNum === 6) {
+                        introVideo.pause();
+                    } else {
+                        introVideo.play().catch(() => {});
+                    }
+                }
+                if (stepNum !== 6 && matchedVideo) {
+                    matchedVideo.pause();
+                }
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            // Sound toggle for Step 1 Intro Video
+            const toggleSoundBtn = document.getElementById("toggleIntroSound");
+            const soundIcon = document.getElementById("soundIcon");
+            const soundText = document.getElementById("soundText");
+            toggleSoundBtn.addEventListener("click", () => {
+                introVideo.muted = !introVideo.muted;
+                if (introVideo.muted) {
+                    soundIcon.className = "fa-solid fa-volume-xmark";
+                    soundText.textContent = "Unmute";
+                } else {
+                    soundIcon.className = "fa-solid fa-volume-high";
+                    soundText.textContent = "Mute";
+                    introVideo.play().catch(() => {});
+                }
+            });
+
+            // Step 1 -> Step 2
+            document.getElementById("startFunnelBtn").addEventListener("click", () => goToStep(2));
+
+            // Back buttons
+            document.querySelectorAll("[data-prev]").forEach(btn => {
+                btn.addEventListener("click", () => goToStep(Number(btn.dataset.prev)));
+            });
+
+            // Toggle "Other" inputs
+            function bindOtherToggle(selectId, wrapId, inputId, matchValue) {
+                const sel = document.getElementById(selectId);
+                const wrap = document.getElementById(wrapId);
+                const inp = document.getElementById(inputId);
+                sel.addEventListener("change", () => {
+                    const isOther = sel.value === matchValue;
+                    wrap.classList.toggle("is-visible", isOther);
+                    if (isOther) inp.focus();
+                });
+            }
+            bindOtherToggle("industrySelect", "industryOtherWrap", "industryOther", "Other");
+            bindOtherToggle("bottleneckSelect", "bottleneckOtherWrap", "bottleneckOther", "other");
+            bindOtherToggle("goalSelect", "goalOtherWrap", "goalOther", "Other");
+
+            // Custom Smoked-Glass Dropdown Enhancer (keeps native <select> synced)
+            (function initCustomSelects() {
+                const openMenus = [];
+                function closeAll(except) {
+                    openMenus.forEach((ctrl) => {
+                        if (ctrl !== except) ctrl.close();
+                    });
+                }
+                document.querySelectorAll(".funnel-select-wrap > select.funnel-select").forEach((sel) => {
+                    const wrap = sel.parentElement;
+                    const field = wrap.closest(".funnel-field");
+                    const card = wrap.closest(".funnel-card");
+                    const placeholderOpt = sel.querySelector("option[disabled]");
+                    const placeholder = placeholderOpt ? placeholderOpt.textContent : "Select an option...";
+
+                    const trigger = document.createElement("button");
+                    trigger.type = "button";
+                    trigger.className = "cselect-trigger";
+                    trigger.setAttribute("aria-haspopup", "listbox");
+                    trigger.setAttribute("aria-expanded", "false");
+
+                    const valSpan = document.createElement("span");
+                    valSpan.className = "cselect-value";
+                    valSpan.textContent = placeholder;
+
+                    const chev = document.createElement("span");
+                    chev.className = "cselect-chevron";
+                    chev.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+
+                    trigger.appendChild(valSpan);
+                    trigger.appendChild(chev);
+
+                    const menu = document.createElement("div");
+                    menu.className = "cselect-menu";
+                    menu.setAttribute("role", "listbox");
+
+                    const optButtons = [];
+                    let focusIdx = -1;
+
+                    Array.from(sel.options).forEach((opt) => {
+                        if (opt.disabled) return;
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "cselect-option";
+                        btn.setAttribute("role", "option");
+                        btn.dataset.value = opt.value;
+
+                        const rawText = opt.textContent.trim();
+                        const parts = rawText.split(/\s+—\s+|\s+-\s+/);
+                        const titleText = parts[0];
+                        const descText = parts.length > 1 ? parts.slice(1).join(" — ") : "";
+
+                        const textWrap = document.createElement("span");
+                        textWrap.className = "cselect-opt-text";
+                        const titleEl = document.createElement("span");
+                        titleEl.className = "cselect-opt-title";
+                        titleEl.textContent = titleText;
+                        textWrap.appendChild(titleEl);
+                        if (descText) {
+                            const descEl = document.createElement("span");
+                            descEl.className = "cselect-opt-desc";
+                            descEl.textContent = descText;
+                            textWrap.appendChild(descEl);
+                        }
+
+                        const check = document.createElement("i");
+                        check.className = "fa-solid fa-check cselect-check";
+
+                        btn.appendChild(textWrap);
+                        btn.appendChild(check);
+                        btn.addEventListener("click", () => selectOption(opt.value, titleText, btn));
+                        menu.appendChild(btn);
+                        optButtons.push(btn);
+                    });
+
+                    function selectOption(val, label, activeBtn) {
+                        sel.value = val;
+                        sel.dispatchEvent(new Event("change", { bubbles: true }));
+                        valSpan.textContent = label;
+                        trigger.classList.add("has-value");
+                        optButtons.forEach((b) => {
+                            const isSel = b === activeBtn;
+                            b.classList.toggle("is-selected", isSel);
+                            b.setAttribute("aria-selected", isSel ? "true" : "false");
+                        });
+                        ctrl.close();
+                    }
+
+                    function setFocused(idx) {
+                        focusIdx = (idx + optButtons.length) % optButtons.length;
+                        optButtons.forEach((b, i) => b.classList.toggle("is-focused", i === focusIdx));
+                        if (optButtons[focusIdx]) optButtons[focusIdx].scrollIntoView({ block: "nearest" });
+                    }
+
+                    const ctrl = {
+                        isOpen: false,
+                        open() {
+                            closeAll(ctrl);
+                            ctrl.isOpen = true;
+                            trigger.classList.add("is-open");
+                            trigger.setAttribute("aria-expanded", "true");
+                            menu.classList.add("is-open");
+                            if (field) field.classList.add("has-open-select");
+                            if (card) card.classList.add("has-open-select");
+                            const selIdx = optButtons.findIndex((b) => b.classList.contains("is-selected"));
+                            focusIdx = selIdx;
+                            optButtons.forEach((b, i) => b.classList.toggle("is-focused", i === selIdx));
+                        },
+                        close() {
+                            ctrl.isOpen = false;
+                            trigger.classList.remove("is-open");
+                            trigger.setAttribute("aria-expanded", "false");
+                            menu.classList.remove("is-open");
+                            if (field) field.classList.remove("has-open-select");
+                            if (card) card.classList.remove("has-open-select");
+                        }
+                    };
+                    openMenus.push(ctrl);
+
+                    trigger.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        ctrl.isOpen ? ctrl.close() : ctrl.open();
+                    });
+                    trigger.addEventListener("keydown", (e) => {
+                        if (e.key === "ArrowDown") {
+                            e.preventDefault();
+                            if (!ctrl.isOpen) ctrl.open();
+                            else setFocused(focusIdx + 1);
+                        } else if (e.key === "ArrowUp") {
+                            e.preventDefault();
+                            if (!ctrl.isOpen) ctrl.open();
+                            else setFocused(focusIdx - 1);
+                        } else if (e.key === "Enter" && ctrl.isOpen && focusIdx >= 0) {
+                            e.preventDefault();
+                            optButtons[focusIdx].click();
+                        } else if (e.key === "Escape" && ctrl.isOpen) {
+                            e.preventDefault();
+                            ctrl.close();
+                        }
+                    });
+
+                    wrap.appendChild(trigger);
+                    wrap.appendChild(menu);
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!e.target.closest(".funnel-select-wrap")) closeAll(null);
+                });
+            })();
+
+            // Step 2 submit
+            document.getElementById("nextStep2").addEventListener("click", () => {
+                const sel = document.getElementById("industrySelect").value;
+                const other = document.getElementById("industryOther").value.trim();
+                const err = document.getElementById("error-step-2");
+                if (!sel) {
+                    err.textContent = "Please select your industry or niche.";
+                    return;
+                }
+                if (sel === "Other" && !other) {
+                    err.textContent = "Please briefly specify your industry.";
+                    return;
+                }
+                err.textContent = "";
+                state.industry = sel === "Other" ? "Other: " + other : sel;
+                goToStep(3);
+            });
+
+            // Step 3 stage cards (no dropdown)
+            const stageCards = document.querySelectorAll(".funnel-stage-card");
+            stageCards.forEach(card => {
+                card.addEventListener("click", () => {
+                    stageCards.forEach(c => c.classList.remove("is-selected"));
+                    card.classList.add("is-selected");
+                    state.stage = card.dataset.stage;
+                    document.getElementById("error-step-3").textContent = "";
+                });
+            });
+            document.getElementById("nextStep3").addEventListener("click", () => {
+                const err = document.getElementById("error-step-3");
+                if (!state.stage) {
+                    err.textContent = "Please select the stage your business is currently in.";
+                    return;
+                }
+                err.textContent = "";
+                goToStep(4);
+            });
+
+            // Step 4 submit
+            document.getElementById("nextStep4").addEventListener("click", () => {
+                const selEl = document.getElementById("bottleneckSelect");
+                const key = selEl.value;
+                const other = document.getElementById("bottleneckOther").value.trim();
+                const err = document.getElementById("error-step-4");
+                if (!key) {
+                    err.textContent = "Please select what's holding your growth back right now.";
+                    return;
+                }
+                if (key === "other" && !other) {
+                    err.textContent = "Please briefly describe your challenge.";
+                    return;
+                }
+                err.textContent = "";
+                state.bottleneckKey = key;
+                state.bottleneckText = key === "other" ? "Other: " + other : selEl.options[selEl.selectedIndex].text;
+                goToStep(5);
+            });
+
+            // Step 5 submit -> Load Matched Video in Step 6
+            document.getElementById("nextStep5").addEventListener("click", () => {
+                const sel = document.getElementById("goalSelect").value;
+                const other = document.getElementById("goalOther").value.trim();
+                const err = document.getElementById("error-step-5");
+                if (!sel) {
+                    err.textContent = "Please select your primary goal for the next 90 days.";
+                    return;
+                }
+                if (sel === "Other" && !other) {
+                    err.textContent = "Please describe your 90-day goal.";
+                    return;
+                }
+                err.textContent = "";
+                state.goal = sel === "Other" ? "Other: " + other : sel;
+
+                const chosen = videoMap[state.bottleneckKey] || videoMap.other;
+                state.videoTitle = chosen.badge + " (" + chosen.src + ")";
+
+                document.getElementById("matchedVideoBadge").textContent = chosen.badge;
+                document.getElementById("matchedVideoHeading").textContent = chosen.title;
+                document.getElementById("matchedVideoDesc").textContent = chosen.desc;
+                matchedVideo.src = chosen.src;
+                matchedVideo.load();
+
+                // Populate safe text recap
+                const recap = document.getElementById("funnelRecap");
+                recap.innerHTML = "";
+                [
+                    ["Industry / Niche", state.industry],
+                    ["Business Stage", state.stage.split(" — ")[0]],
+                    ["Main Bottleneck", state.bottleneckText.split(" — ")[0]],
+                    ["90-Day Goal", state.goal]
+                ].forEach(([k, v]) => {
+                    const box = document.createElement("div");
+                    box.className = "funnel-recap-item";
+                    const ke = document.createElement("div");
+                    ke.className = "funnel-recap-key";
+                    ke.textContent = k;
+                    const ve = document.createElement("div");
+                    ve.className = "funnel-recap-val";
+                    ve.textContent = v;
+                    box.appendChild(ke);
+                    box.appendChild(ve);
+                    recap.appendChild(box);
+                });
+
+                goToStep(6);
+                matchedVideo.play().catch(() => {});
+            });
+
+            // Reveal Booking Form on Step 6 CTA
+            const bookingWrap = document.getElementById("bookingFormWrap");
+            const bookCtaRow = document.getElementById("bookCtaRow");
+            document.getElementById("revealBookingBtn").addEventListener("click", () => {
+                bookingWrap.classList.add("is-visible");
+                bookCtaRow.style.display = "none";
+                bookingWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+                setTimeout(() => document.getElementById("leadName").focus(), 350);
+            });
+
+            // Submit Lead + All Answers to funnel.php (Info@thewhiteravens.com)
+            const leadForm = document.getElementById("funnelLeadForm");
+            const submitBtn = document.getElementById("submitLeadBtn");
+            const statusBox = document.getElementById("funnelStatus");
+            leadForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const fullName = document.getElementById("leadName").value.trim();
+                const businessName = document.getElementById("leadBusiness").value.trim();
+                const phone = document.getElementById("leadPhone").value.trim();
+                const email = document.getElementById("leadEmail").value.trim();
+                const err = document.getElementById("error-step-6");
+
+                if (!fullName || !businessName || !phone) {
+                    err.textContent = "Please fill in your name, business name, and phone number.";
+                    return;
+                }
+                err.textContent = "";
+                statusBox.className = "funnel-status";
+                statusBox.style.display = "none";
+                submitBtn.disabled = true;
+
+                const payload = {
+                    full_name: fullName,
+                    business_name: businessName,
+                    phone: phone,
+                    email: email,
+                    industry: state.industry,
+                    stage: state.stage,
+                    bottleneck: state.bottleneckText,
+                    goal: state.goal,
+                    video_title: state.videoTitle
+                };
+
+                try {
+                    const res = await fetch("funnel.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.ok) {
+                        leadForm.style.display = "none";
+                        statusBox.className = "funnel-status is-success";
+                        statusBox.textContent = data.message;
+                    } else {
+                        statusBox.className = "funnel-status is-error";
+                        statusBox.textContent = (data && data.message) || "Something went wrong. Please try again or email Info@thewhiteravens.com.";
+                    }
+                } catch (ex) {
+                    statusBox.className = "funnel-status is-error";
+                    statusBox.textContent = "Note: Email sending runs automatically once hosted on Hostinger (PHP). You can also reach us directly at Info@thewhiteravens.com or 03090469996.";
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // Interactive Flying White Ravens Flock (Organic Random Waypoints)
+            (function initWhiteRavenFlock() {
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+                const quips = [
+                    "Smart move.",
+                    "Built to outfly the noise.",
+                    "The flock sees potential.",
+                    "Your growth plan awaits.",
+                    "Precision over guesswork.",
+                    "Caw! Let's scale faster."
+                ];
+                let quipIdx = 0;
+
+                function spawnFeathers(cx, cy) {
+                    const colors = ["#FFFFFF", "rgba(255,255,255,0.82)", "#FE6A01"];
+                    for (let i = 0; i < 10; i++) {
+                        const f = document.createElement("span");
+                        f.className = "raven-feather";
+                        f.style.left = cx + "px";
+                        f.style.top = cy + "px";
+                        f.style.background = colors[i % colors.length];
+                        document.body.appendChild(f);
+
+                        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.5;
+                        const dist = 36 + Math.random() * 72;
+                        const dx = Math.cos(angle) * dist;
+                        const dy = Math.sin(angle) * dist + 28;
+                        const rot = (Math.random() - 0.5) * 280;
+
+                        f.animate([
+                            { transform: "translate(-50%, -50%) rotate(0deg) scale(1)", opacity: 0.95 },
+                            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot}deg) scale(0.42)`, opacity: 0 }
+                        ], { duration: 900 + Math.random() * 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" })
+                         .onfinish = () => f.remove();
+                    }
+                }
+
+                function showWhisper(cx, cy) {
+                    const note = document.createElement("div");
+                    note.className = "raven-whisper";
+                    note.style.left = Math.min(window.innerWidth - 115, Math.max(115, cx)) + "px";
+                    note.style.top = Math.max(105, Math.min(window.innerHeight - 90, cy)) + "px";
+                    note.textContent = quips[quipIdx % quips.length];
+                    quipIdx++;
+                    document.body.appendChild(note);
+                    setTimeout(() => note.remove(), 1950);
+                }
+
+                function randomWaypoint() {
+                    const w = window.innerWidth;
+                    const h = window.innerHeight;
+                    // Allow occasional swoops just past the edges for natural fly-ins/fly-outs
+                    const padX = Math.random() < 0.25 ? -90 : 60;
+                    const maxX = Math.random() < 0.25 ? w + 90 : w - 110;
+                    return {
+                        x: padX + Math.random() * Math.max(120, maxX - padX),
+                        y: 72 + Math.random() * Math.max(160, h - 180)
+                    };
+                }
+
+                const flyers = [
+                    { id: "raven1", maxSpeed: 2.15, turnRate: 0.036, bobAmp: 8, phase: Math.random() * 6.28 },
+                    { id: "raven2", maxSpeed: 1.9,  turnRate: 0.032, bobAmp: 7, phase: Math.random() * 6.28 },
+                    { id: "raven3", maxSpeed: 1.65, turnRate: 0.029, bobAmp: 6, phase: Math.random() * 6.28 },
+                    { id: "raven4", maxSpeed: 1.5,  turnRate: 0.026, bobAmp: 6, phase: Math.random() * 6.28 },
+                    { id: "raven5", maxSpeed: 1.32, turnRate: 0.024, bobAmp: 5, phase: Math.random() * 6.28 },
+                    { id: "raven6", maxSpeed: 1.12, turnRate: 0.021, bobAmp: 4, phase: Math.random() * 6.28 },
+                    { id: "raven7", maxSpeed: 0.92, turnRate: 0.018, bobAmp: 3, phase: Math.random() * 6.28 }
+                ].map((cfg) => {
+                    const el = document.getElementById(cfg.id);
+                    if (!el) return null;
+                    const start = randomWaypoint();
+                    const wp = randomWaypoint();
+                    const ang = Math.random() * Math.PI * 2;
+                    return {
+                        ...cfg,
+                        el,
+                        x: start.x,
+                        y: start.y,
+                        vx: Math.cos(ang) * cfg.maxSpeed,
+                        vy: Math.sin(ang) * cfg.maxSpeed * 0.5,
+                        tx: wp.x,
+                        ty: wp.y,
+                        dir: Math.cos(ang) >= 0 ? 1 : -1,
+                        boost: 0,
+                        nextRetarget: performance.now() + 2600 + Math.random() * 3800,
+                        timer: null
+                    };
+                }).filter(Boolean);
+
+                flyers.forEach((f) => {
+                    const trigger = () => {
+                        const rect = f.el.getBoundingClientRect();
+                        const cx = rect.left + rect.width / 2;
+                        const cy = rect.top + rect.height / 2;
+                        spawnFeathers(cx, cy);
+                        showWhisper(cx, cy);
+
+                        // Dart smoothly toward a fresh distant random waypoint
+                        const wp = randomWaypoint();
+                        f.tx = wp.x;
+                        f.ty = wp.y;
+                        f.boost = 3.6;
+                        f.nextRetarget = performance.now() + 2200 + Math.random() * 2500;
+                        f.el.classList.add("is-excited");
+                        clearTimeout(f.timer);
+                        f.timer = setTimeout(() => f.el.classList.remove("is-excited"), 780);
+                    };
+                    f.el.addEventListener("click", trigger);
+                    f.el.addEventListener("keydown", (ev) => {
+                        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); trigger(); }
+                    });
+                });
+
+                function tick(now) {
+                    for (const f of flyers) {
+                        const dx = f.tx - f.x;
+                        const dy = f.ty - f.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        // Pick a new random waypoint upon arrival or timer expiry
+                        if (dist < 70 || now >= f.nextRetarget) {
+                            const wp = randomWaypoint();
+                            f.tx = wp.x;
+                            f.ty = wp.y;
+                            f.nextRetarget = now + 2600 + Math.random() * 4200;
+                        }
+
+                        const spd = f.maxSpeed + f.boost;
+                        f.boost *= 0.962;
+                        if (f.boost < 0.04) f.boost = 0;
+
+                        const desiredVx = dist > 0.01 ? (dx / dist) * spd : f.vx;
+                        const desiredVy = dist > 0.01 ? (dy / dist) * spd * 0.72 : f.vy;
+                        f.vx += (desiredVx - f.vx) * f.turnRate;
+                        f.vy += (desiredVy - f.vy) * f.turnRate;
+
+                        f.x += f.vx;
+                        f.y += f.vy;
+                        f.phase += 0.042 + f.boost * 0.016;
+
+                        if (Math.abs(f.vx) > 0.22) {
+                            f.dir = f.vx >= 0 ? 1 : -1;
+                        }
+
+                        const bobY = Math.sin(f.phase) * f.bobAmp;
+                        const pitch = Math.max(-26, Math.min(26, Math.atan2(f.vy, Math.max(0.5, Math.abs(f.vx))) * 57.2958 * 0.55));
+                        f.el.style.transform = `translate3d(${f.x.toFixed(1)}px, ${(f.y + bobY).toFixed(1)}px, 0) scaleX(${f.dir}) rotate(${pitch.toFixed(1)}deg)`;
+                    }
+                    requestAnimationFrame(tick);
+                }
+
+                requestAnimationFrame(tick);
+            })();
+        })();
+    </script>
+</body>
+</html>
