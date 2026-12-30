@@ -285,7 +285,7 @@
         /* Funnel Shell — Exact 100vh Centered Viewport Above Aurora & Ravens */
         .funnel-main {
             height: 100vh;
-            padding: 72px 24px 54px;
+            padding: 76px 24px 58px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -371,7 +371,8 @@
             gap: 14px;
         }
         body.is-step-6 .funnel-progress-wrap {
-            max-width: 960px;
+            max-width: 920px;
+            margin-bottom: 10px;
         }
         body.is-step-7 .funnel-progress-wrap {
             max-width: 720px;
@@ -463,15 +464,20 @@
         #step-6 {
             text-align: center;
         }
+        #step-6 .funnel-heading {
+            font-size: clamp(22px, 2.6vw, 30px);
+            margin-bottom: 6px;
+        }
         #step-6 .funnel-subtext {
+            font-size: 13px;
             margin-left: auto;
             margin-right: auto;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .funnel-cat-pill {
             display: inline-block;
-            padding: 6px 14px;
-            margin: 0 0 10px;
+            padding: 5px 12px;
+            margin: 0 0 8px;
             border-radius: 999px;
             background: rgba(254,106,1,0.14);
             border: 1px solid rgba(254,106,1,0.45);
@@ -482,16 +488,18 @@
             color: #FE6A01;
         }
         #step-6 .funnel-video-frame {
-            width: 100%;
-            max-width: 960px;
-            max-height: 58vh;
-            margin: 0 auto 18px;
+            width: min(100%, calc((100vh - 360px) * 16 / 9), 920px);
+            aspect-ratio: 16 / 9;
+            margin: 0 auto 14px;
+        }
+        #step-6 .funnel-actions {
+            margin-top: 0;
         }
         .funnel-video-frame {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: #0B0B0D;
+            background: #000000;
             border-radius: 18px;
             overflow: hidden;
             border: 1px solid rgba(255,255,255,0.16);
@@ -502,7 +510,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: cover;
+            object-fit: contain;
             background: #000000;
         }
         .funnel-video-badge {
@@ -915,7 +923,7 @@
             justify-content: center;
             gap: 10px;
             background: #FFFFFF;
-            color: #0B0B0D;
+            color: #0B0B0D !important;
             border: none;
             border-radius: 12px;
             padding: 14px 28px;
@@ -923,14 +931,25 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 8px 26px rgba(255,255,255,0.12);
+        }
+        .funnel-btn-primary span,
+        .funnel-btn-primary i {
+            color: #0B0B0D;
+            position: relative;
+            z-index: 2;
+            transition: color 0.2s;
         }
         .funnel-btn-primary:hover {
             background: #FE6A01;
-            color: #FFFFFF;
+            color: #FFFFFF !important;
             transform: translateY(-1px);
             box-shadow: 0 12px 30px rgba(254,106,1,0.35);
+        }
+        .funnel-btn-primary:hover span,
+        .funnel-btn-primary:hover i {
+            color: #FFFFFF;
         }
         .funnel-btn-primary:disabled {
             opacity: 0.6;
@@ -1105,6 +1124,8 @@
             }
             .funnel-card { padding: 24px 18px; border-radius: 22px; }
             #step-6 .funnel-video-frame {
+                width: 100%;
+                max-width: 100%;
                 max-height: none;
                 border-radius: 14px;
             }
@@ -1166,16 +1187,16 @@
     </div>
 
     <header class="funnel-header">
-        <a href="index.html" aria-label="The White Ravens Home">
+        <a href="/" aria-label="The White Ravens Home">
             <img src="images/logo-white.png" alt="The White Ravens Logo">
         </a>
         <nav class="funnel-nav" aria-label="Main Navigation">
-            <a href="index.html">Services</a>
-            <a href="index-highlights.html">Portfolio</a>
-            <a href="about.html">Who We Are</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="/">Services</a>
+            <a href="index-highlights">Portfolio</a>
+            <a href="about">Who We Are</a>
+            <a href="contact">Contact Us</a>
         </nav>
-        <a class="funnel-header-cta" href="contact.html">Contact Us</a>
+        <a class="funnel-header-cta" href="contact">Contact Us</a>
     </header>
 
     <!-- Step 1 Fullscreen Intro Bottom CTA Bar (Direct child of body so transform never traps position:fixed) -->
