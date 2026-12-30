@@ -894,6 +894,11 @@
 		position:absolute;
 	}
 	
+	.jssocials-share-instagram a:before {
+		content:"Ig";
+		position:absolute;
+	}
+	
 /*--------------------------------------------------
 	Hero Gradient
 ---------------------------------------------------*/		

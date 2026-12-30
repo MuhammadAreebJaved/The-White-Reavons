@@ -41,11 +41,11 @@ Function Contact Map
 	function ContactMap() {	
 	
 		if( jQuery('#map_canvas').length > 0 ){					
-			var latlng = new google.maps.LatLng(43.270441,6.640888);
+			var latlng = new google.maps.LatLng(31.5204,74.3587);
 			var settings = {
-				zoom: 15,
+				zoom: 12,
 				disableDefaultUI: true,
-				center: new google.maps.LatLng(43.270441,6.640888),
+				center: new google.maps.LatLng(31.5204,74.3587),
 				mapTypeControl: false,
 				scrollwheel: false,
 				draggable: true,
@@ -241,9 +241,9 @@ Function Contact Map
 			var contentString = '<div id="content-map-marker" style="text-align:center; padding-top:10px; padding-left:10px">'+
 				'<div id="siteNotice">'+
 				'</div>'+
-				'<h4 id="firstHeading" class="firstHeading" style="color:#000!important; font-weight:600; margin-bottom:0px;">Hello Friend!</h4>'+
+				'<h4 id="firstHeading" class="firstHeading" style="color:#000!important; font-weight:600; margin-bottom:0px;">The White Ravens</h4>'+
 				'<div id="bodyContent">'+
-				'<p color:#999; font-size:14px; margin-bottom:10px">Here we are. Come to drink a coffee!</p>'+
+				'<p color:#999; font-size:14px; margin-bottom:10px">Lahore, Pakistan</p>'+
 				'</div>'+
 				'</div>';
 			var infowindow = new google.maps.InfoWindow({
@@ -254,7 +254,7 @@ Function Contact Map
 				new google.maps.Point(0,0),
 				new google.maps.Point(35,20)<!-- Position of the marker -->
 			);
-			var companyPos = new google.maps.LatLng(43.270441,6.640888);	
+			var companyPos = new google.maps.LatLng(31.5204,74.3587);	
 			var companyMarker = new google.maps.Marker({
 				position: companyPos,
 				map: map,

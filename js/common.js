@@ -3705,13 +3705,9 @@ Function Shortcodes
 		
 		$(".flexnav").flexNav({ 'animationSpeed' : 250 });
 		
-		// Project Share	
+		// Project Social (Instagram Only)	
 		
-		$("#share").jsSocials({
-            showLabel: false,
-    		showCount: false,
-    		shares: ["facebook", "twitter", "pinterest"]
-        });
+		$("#share").html('<div class="jssocials-shares"><div class="jssocials-share jssocials-share-instagram"><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" class="jssocials-share-link" aria-label="Instagram"><i class="fa-brands fa-instagram jssocials-share-logo"></i></a></div></div>');
 		
 		$('.jssocials-share').wrap( "<div class='parallax-wrap'><div class='parallax-element'></div></div>" );
 		
