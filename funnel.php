@@ -25,15 +25,17 @@ if (!is_array($data)) {
     $data = $_POST;
 }
 
-$fullName     = cleanLine($data['full_name'] ?? '');
-$businessName = cleanLine($data['business_name'] ?? '');
-$phone        = cleanLine($data['phone'] ?? '');
-$email        = cleanLine($data['email'] ?? '');
-$industry     = cleanBody($data['industry'] ?? '');
-$stage        = cleanBody($data['stage'] ?? '');
-$bottleneck   = cleanBody($data['bottleneck'] ?? '');
-$goal         = cleanBody($data['goal'] ?? '');
-$videoShown   = cleanLine($data['video_title'] ?? '');
+$fullName       = cleanLine($data['full_name'] ?? '');
+$businessName   = cleanLine($data['business_name'] ?? '');
+$phone          = cleanLine($data['phone'] ?? '');
+$email          = cleanLine($data['email'] ?? '');
+$monthlyRevenue = cleanLine($data['monthly_revenue'] ?? '');
+$role           = cleanLine($data['role'] ?? '');
+$industry       = cleanBody($data['industry'] ?? '');
+$stage          = cleanBody($data['stage'] ?? '');
+$bottleneck     = cleanBody($data['bottleneck'] ?? '');
+$goal           = cleanBody($data['goal'] ?? '');
+$videoShown     = cleanLine($data['video_title'] ?? '');
 
 if ($fullName === '' || $businessName === '' || $phone === '') {
     http_response_code(422);
@@ -64,7 +66,9 @@ $body .= "CONTACT DETAILS" . PHP_EOL;
 $body .= "Name:          " . $fullName . PHP_EOL;
 $body .= "Business Name: " . $businessName . PHP_EOL;
 $body .= "Phone / WA:    " . $phone . PHP_EOL;
-$body .= "Email:         " . ($email !== '' ? $email : 'Not provided') . PHP_EOL . PHP_EOL;
+$body .= "Email:         " . ($email !== '' ? $email : 'Not provided') . PHP_EOL;
+$body .= "Monthly Rev:   " . ($monthlyRevenue !== '' ? $monthlyRevenue : 'Not selected') . PHP_EOL;
+$body .= "Role / Title:  " . ($role !== '' ? $role : 'Not selected') . PHP_EOL . PHP_EOL;
 $body .= "FUNNEL ANSWERS" . PHP_EOL;
 $body .= "1. Industry / Niche:     " . ($industry !== '' ? $industry : 'Not selected') . PHP_EOL;
 $body .= "2. Business Stage:       " . ($stage !== '' ? $stage : 'Not selected') . PHP_EOL;
@@ -96,6 +100,6 @@ if ($sent) {
     http_response_code(500);
     echo json_encode([
         'ok' => false,
-        'message' => 'We could not send your request automatically right now. Please email Info@thewhiteravens.com or call 03090469996.'
+        'message' => 'We could not send your request automatically right now. Please email Info@thewhiteravens.com or call +923090469996.'
     ]);
 }
