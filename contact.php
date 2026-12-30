@@ -40,8 +40,8 @@ $safeName     = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
 $safeComments = htmlspecialchars($comments, ENT_QUOTES, 'UTF-8');
 
 // Destination & Hostinger domain sender
-$address  = "Info@thewhiteravens.com";
-$fromAddr = "Info@thewhiteravens.com";
+$address  = "leads@thewhiteravens.com";
+$fromAddr = "leads@thewhiteravens.com";
 
 $e_subject = "New website inquiry from " . $name;
 

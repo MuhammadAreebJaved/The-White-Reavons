@@ -55,8 +55,8 @@ if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-$toAddr   = "Info@thewhiteravens.com";
-$fromAddr = "Info@thewhiteravens.com";
+$toAddr   = "leads@thewhiteravens.com";
+$fromAddr = "leads@thewhiteravens.com";
 
 $subject = "New Funnel Lead: " . $fullName . " (" . $businessName . ")";
 

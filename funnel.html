@@ -45,10 +45,19 @@
             display: none;
         }
         .funnel-bg-video {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             display: block;
+        }
+        @media (max-width: 768px) {
+            .funnel-bg-video-wrap,
+            .funnel-bg-scrim {
+                height: 100dvh;
+            }
         }
         .funnel-bg-scrim {
             position: fixed;
@@ -1118,9 +1127,9 @@
 </head>
 <body class="is-intro-step">
 
-    <!-- Fullscreen Intro Video (stays behind Steps 2–6 blurred & dimmed) -->
+    <!-- Fullscreen Responsive Intro Video (desktop.mp4 / mobile.mp4; faded out & paused on Steps 2–7) -->
     <div class="funnel-bg-video-wrap" aria-hidden="true">
-        <video id="introVideo" class="funnel-bg-video" src="videos/funnel/intro.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video id="introVideo" class="funnel-bg-video" autoplay muted loop playsinline preload="auto"></video>
     </div>
     <div class="funnel-bg-scrim" aria-hidden="true"></div>
 
@@ -1532,7 +1541,7 @@
                     desc: "See how we unify AI automation, creative systems, and acquisition into one scalable engine."
                 },
                 other: {
-                    src: "videos/funnel/intro.mp4",
+                    src: "videos/funnel/intro-desktop.mp4",
                     badge: "The White Ravens Overview",
                     title: "Tailored Growth Built Around You",
                     desc: "Here is our overview presentation. Book a discovery call below so we can map out your custom solution."
@@ -1545,6 +1554,25 @@
             const introVideoWrap = document.querySelector(".funnel-bg-video-wrap");
             const matchedVideo = document.getElementById("matchedVideo");
             let hideVideoTimer = null;
+
+            const mobileMq = window.matchMedia("(max-width: 768px)");
+            function getIntroSrc() {
+                return mobileMq.matches ? "videos/funnel/intro-mobile.mp4" : "videos/funnel/intro-desktop.mp4";
+            }
+            function syncIntroVideoSrc(autoplay) {
+                const desired = getIntroSrc();
+                if (!introVideo.getAttribute("src") || introVideo.getAttribute("src") !== desired) {
+                    introVideo.setAttribute("src", desired);
+                    introVideo.load();
+                    if (autoplay) introVideo.play().catch(() => {});
+                }
+                if (videoMap.other) videoMap.other.src = desired;
+            }
+            syncIntroVideoSrc(true);
+            mobileMq.addEventListener("change", () => {
+                const isIntro = document.body.classList.contains("is-intro-step");
+                syncIntroVideoSrc(isIntro);
+            });
 
             function goToStep(stepNum) {
                 document.querySelectorAll(".funnel-step").forEach(el => {
