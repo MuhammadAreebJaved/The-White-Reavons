@@ -1443,8 +1443,8 @@
                                 <input type="tel" class="funnel-input" id="leadPhone" name="phone" placeholder="e.g., +923090469996" required>
                             </div>
                             <div class="funnel-field">
-                                <label class="funnel-label" for="leadEmail">Email (Optional)</label>
-                                <input type="email" class="funnel-input" id="leadEmail" name="email" placeholder="you@company.com">
+                                <label class="funnel-label" for="leadEmail">Email *</label>
+                                <input type="email" class="funnel-input" id="leadEmail" name="email" placeholder="you@company.com" required>
                             </div>
                             <div class="funnel-field">
                                 <label class="funnel-label" for="leadRevenue">Estimated Monthly Revenue (USD) *</label>
@@ -1933,8 +1933,12 @@
                 const roleOther = document.getElementById("leadRoleOther").value.trim();
                 const err = document.getElementById("error-step-6");
 
-                if (!fullName || !businessName || !phone) {
-                    err.textContent = "Please fill in your name, business name, and phone number.";
+                if (!fullName || !businessName || !phone || !email) {
+                    err.textContent = "Please fill in your name, business name, phone number, and email.";
+                    return;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    err.textContent = "Please enter a valid email address.";
                     return;
                 }
                 if (!monthlyRevenue) {

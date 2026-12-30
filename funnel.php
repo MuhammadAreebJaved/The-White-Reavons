@@ -37,20 +37,20 @@ $bottleneck     = cleanBody($data['bottleneck'] ?? '');
 $goal           = cleanBody($data['goal'] ?? '');
 $videoShown     = cleanLine($data['video_title'] ?? '');
 
-if ($fullName === '' || $businessName === '' || $phone === '') {
+if ($fullName === '' || $businessName === '' || $phone === '' || $email === '') {
     http_response_code(422);
     echo json_encode([
         'ok' => false,
-        'message' => 'Please enter your name, business name, and phone number.'
+        'message' => 'Please enter your name, business name, phone number, and email.'
     ]);
     exit;
 }
 
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
     echo json_encode([
         'ok' => false,
-        'message' => 'Please enter a valid email address or leave email blank.'
+        'message' => 'Please enter a valid email address.'
     ]);
     exit;
 }
@@ -66,7 +66,7 @@ $body .= "CONTACT DETAILS" . PHP_EOL;
 $body .= "Name:          " . $fullName . PHP_EOL;
 $body .= "Business Name: " . $businessName . PHP_EOL;
 $body .= "Phone / WA:    " . $phone . PHP_EOL;
-$body .= "Email:         " . ($email !== '' ? $email : 'Not provided') . PHP_EOL;
+$body .= "Email:         " . $email . PHP_EOL;
 $body .= "Monthly Rev:   " . ($monthlyRevenue !== '' ? $monthlyRevenue : 'Not selected') . PHP_EOL;
 $body .= "Role / Title:  " . ($role !== '' ? $role : 'Not selected') . PHP_EOL . PHP_EOL;
 $body .= "FUNNEL ANSWERS" . PHP_EOL;
