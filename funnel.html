@@ -228,6 +228,15 @@
             justify-content: space-between;
             background: linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 65%, rgba(0,0,0,0) 100%);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background 0.4s ease, backdrop-filter 0.4s ease;
+        }
+        /* Completely transparent navbar with zero shadow on Section 1 fullscreen intro */
+        body.is-intro-step .funnel-header {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: none;
         }
         .funnel-header img {
             height: 36px;
@@ -347,13 +356,16 @@
         /* Progress Bar */
         .funnel-progress-wrap {
             max-width: 560px;
-            margin: 0 auto 18px;
+            margin: 0 auto 16px;
             display: flex;
             align-items: center;
             gap: 14px;
         }
         body.is-step-6 .funnel-progress-wrap {
-            max-width: 880px;
+            max-width: 960px;
+        }
+        body.is-step-7 .funnel-progress-wrap {
+            max-width: 660px;
         }
         .funnel-progress-label {
             font-size: 12px;
@@ -438,7 +450,7 @@
             font-size: 13px;
         }
 
-        /* Video Container (Step 6 Matched Presentation — sized to fit 100vh cleanly) */
+        /* Video Container (Step 6 Matched Presentation — Bigger, badge moved above) */
         #step-6 {
             text-align: center;
         }
@@ -447,20 +459,34 @@
             margin-right: auto;
             margin-bottom: 14px;
         }
+        .funnel-cat-pill {
+            display: inline-block;
+            padding: 6px 14px;
+            margin: 0 0 10px;
+            border-radius: 999px;
+            background: rgba(254,106,1,0.14);
+            border: 1px solid rgba(254,106,1,0.45);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #FE6A01;
+        }
         #step-6 .funnel-video-frame {
-            max-width: 720px;
-            max-height: 44vh;
-            margin: 0 auto 14px;
+            width: 100%;
+            max-width: 960px;
+            max-height: 58vh;
+            margin: 0 auto 18px;
         }
         .funnel-video-frame {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
             background: #0B0B0D;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.14);
-            box-shadow: 0 20px 54px rgba(0,0,0,0.65);
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: 0 24px 64px rgba(0,0,0,0.72);
             margin-bottom: 20px;
         }
         .funnel-video-frame video {
@@ -997,14 +1023,64 @@
         .funnel-footer a:hover { color: #FE6A01; }
 
         @media (max-width: 768px) {
-            html, body { overflow-y: auto; height: auto; min-height: 100vh; }
+            html, body {
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: auto;
+                min-height: 100dvh;
+                -webkit-overflow-scrolling: touch;
+            }
+            body.is-intro-step {
+                overflow: hidden;
+                height: 100dvh;
+                min-height: 100dvh;
+            }
             .funnel-header { padding: 14px 18px; }
+            .funnel-header img { height: 30px; }
+            .funnel-header-cta { padding: 8px 15px; font-size: 12px; }
             .funnel-nav { display: none; }
-            .funnel-main { height: auto; min-height: 100vh; padding: 80px 16px 76px; overflow: visible; }
-            .funnel-card { padding: 24px 18px; }
-            .funnel-recap { grid-template-columns: 1fr 1fr; }
-            .funnel-form-grid { grid-template-columns: 1fr; }
-            .funnel-footer { padding: 12px 18px; justify-content: center; text-align: center; }
+            .intro-bottom-bar {
+                bottom: max(28px, env(safe-area-inset-bottom));
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 0 16px;
+            }
+            .intro-bottom-bar .funnel-btn-primary,
+            .intro-bottom-bar .intro-sound-pill {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+            .funnel-main {
+                height: auto;
+                min-height: calc(100dvh - 52px);
+                padding: 84px 16px 28px;
+                overflow: visible;
+                justify-content: flex-start;
+            }
+            body.is-intro-step .funnel-main {
+                height: 100dvh;
+                min-height: 100dvh;
+                padding: 0;
+            }
+            .funnel-card { padding: 24px 18px; border-radius: 22px; }
+            #step-6 .funnel-video-frame {
+                max-height: none;
+                border-radius: 14px;
+            }
+            .funnel-actions { gap: 10px; }
+            .funnel-btn-primary,
+            .funnel-btn-secondary {
+                padding: 13px 18px;
+                font-size: 13.5px;
+            }
+            .funnel-form-grid { grid-template-columns: 1fr; gap: 10px; }
+            .funnel-footer {
+                position: static;
+                padding: 16px 18px max(16px, env(safe-area-inset-bottom));
+                justify-content: center;
+                text-align: center;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -1078,7 +1154,7 @@
 
             <!-- Progress -->
             <div class="funnel-progress-wrap" aria-live="polite">
-                <span class="funnel-progress-label" id="progressLabel">Step 1 of 6</span>
+                <span class="funnel-progress-label" id="progressLabel">Step 1 of 7</span>
                 <div class="funnel-progress-track">
                     <div class="funnel-progress-fill" id="progressFill"></div>
                 </div>
@@ -1260,77 +1336,71 @@
                 </div>
             </section>
 
-            <!-- SECTION 6: Matched Presentation Video + Discovery Booking Form -->
+            <!-- SECTION 6: Matched Presentation Video (Separate Section — Bigger, Category Above, Recap Hidden) -->
             <section class="funnel-step" id="step-6" data-step="6">
-                <div class="step6-video-view">
-                    <p class="funnel-eyebrow">Your Recommended Solution</p>
-                    <h2 class="funnel-heading" id="matchedVideoHeading">Recommended for your business</h2>
-                    <p class="funnel-subtext" id="matchedVideoDesc">Based on your answers, here&rsquo;s how The White Ravens solves your primary growth bottleneck.</p>
+                <span class="funnel-cat-pill" id="matchedVideoBadge">Tailored Presentation</span>
+                <h2 class="funnel-heading" id="matchedVideoHeading">Recommended for your business</h2>
+                <p class="funnel-subtext" id="matchedVideoDesc">Based on your answers, here&rsquo;s how The White Ravens solves your primary growth bottleneck.</p>
 
-                    <div class="funnel-video-frame">
-                        <video id="matchedVideo" controls playsinline preload="metadata"></video>
-                        <span class="funnel-video-badge" id="matchedVideoBadge">Tailored Presentation</span>
-                    </div>
-
-                    <!-- Recap of user selections -->
-                    <div class="funnel-recap" id="funnelRecap"></div>
-
-                    <div class="funnel-actions is-center" id="bookCtaRow">
-                        <button type="button" class="funnel-btn-secondary" data-prev="5">
-                            <i class="fa-solid fa-arrow-left"></i>
-                            <span>Edit Answers</span>
-                        </button>
-                        <button type="button" class="funnel-btn-primary" id="revealBookingBtn">
-                            <span>Book a Discovery Call</span>
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </button>
-                    </div>
+                <div class="funnel-video-frame">
+                    <video id="matchedVideo" controls playsinline preload="metadata"></video>
                 </div>
 
-                <!-- Lead Capture Form (swaps cleanly in place inside 100vh) -->
-                <div class="funnel-booking-wrap" id="bookingFormWrap">
-                    <div class="funnel-card funnel-card-wide">
-                        <div class="funnel-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                        <p class="funnel-eyebrow">Final Step</p>
-                        <h3 class="funnel-heading" style="font-size: clamp(24px, 2.8vw, 32px);">Book Your Discovery Call</h3>
-                        <p class="funnel-subtext">Drop your details below. We&rsquo;ll receive all of your selected answers and follow up directly.</p>
+                <div class="funnel-actions is-center" id="bookCtaRow">
+                    <button type="button" class="funnel-btn-secondary" data-prev="5">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Edit Answers</span>
+                    </button>
+                    <button type="button" class="funnel-btn-primary" id="revealBookingBtn">
+                        <span>Book a Discovery Call</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
 
-                        <form id="funnelLeadForm" action="funnel.php" method="post" novalidate>
-                            <div class="funnel-form-grid">
-                                <div class="funnel-field">
-                                    <label class="funnel-label" for="leadName">Your Name *</label>
-                                    <input type="text" class="funnel-input" id="leadName" name="full_name" placeholder="Full Name" required>
-                                </div>
-                                <div class="funnel-field">
-                                    <label class="funnel-label" for="leadBusiness">Business Name *</label>
-                                    <input type="text" class="funnel-input" id="leadBusiness" name="business_name" placeholder="Company or Brand Name" required>
-                                </div>
-                                <div class="funnel-field">
-                                    <label class="funnel-label" for="leadPhone">Phone / WhatsApp Number *</label>
-                                    <input type="tel" class="funnel-input" id="leadPhone" name="phone" placeholder="e.g., 03090469996" required>
-                                </div>
-                                <div class="funnel-field">
-                                    <label class="funnel-label" for="leadEmail">Email (Optional)</label>
-                                    <input type="email" class="funnel-input" id="leadEmail" name="email" placeholder="you@company.com">
-                                </div>
+            <!-- SECTION 7: Dedicated Discovery Call Email Section -->
+            <section class="funnel-step" id="step-7" data-step="7">
+                <div class="funnel-card funnel-card-wide">
+                    <div class="funnel-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <p class="funnel-eyebrow">Final Step</p>
+                    <h3 class="funnel-heading" style="font-size: clamp(24px, 2.8vw, 32px);">Book Your Discovery Call</h3>
+                    <p class="funnel-subtext">Drop your details below. We&rsquo;ll receive all of your selected answers and follow up directly.</p>
+
+                    <form id="funnelLeadForm" action="funnel.php" method="post" novalidate>
+                        <div class="funnel-form-grid">
+                            <div class="funnel-field">
+                                <label class="funnel-label" for="leadName">Your Name *</label>
+                                <input type="text" class="funnel-input" id="leadName" name="full_name" placeholder="Full Name" required>
                             </div>
-
-                            <p class="funnel-error" id="error-step-6"></p>
-
-                            <div class="funnel-actions">
-                                <button type="button" class="funnel-btn-secondary" id="backToVideoBtn">
-                                    <i class="fa-solid fa-arrow-left"></i>
-                                    <span>Back to Video</span>
-                                </button>
-                                <button type="submit" class="funnel-btn-primary" id="submitLeadBtn">
-                                    <span>Book My Discovery Call</span>
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                </button>
+                            <div class="funnel-field">
+                                <label class="funnel-label" for="leadBusiness">Business Name *</label>
+                                <input type="text" class="funnel-input" id="leadBusiness" name="business_name" placeholder="Company or Brand Name" required>
                             </div>
-                        </form>
+                            <div class="funnel-field">
+                                <label class="funnel-label" for="leadPhone">Phone / WhatsApp Number *</label>
+                                <input type="tel" class="funnel-input" id="leadPhone" name="phone" placeholder="e.g., 03090469996" required>
+                            </div>
+                            <div class="funnel-field">
+                                <label class="funnel-label" for="leadEmail">Email (Optional)</label>
+                                <input type="email" class="funnel-input" id="leadEmail" name="email" placeholder="you@company.com">
+                            </div>
+                        </div>
 
-                        <div class="funnel-status" id="funnelStatus" role="status" aria-live="polite"></div>
-                    </div>
+                        <p class="funnel-error" id="error-step-6"></p>
+
+                        <div class="funnel-actions">
+                            <button type="button" class="funnel-btn-secondary" data-prev="6">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Back to Video</span>
+                            </button>
+                            <button type="submit" class="funnel-btn-primary" id="submitLeadBtn">
+                                <span>Book My Discovery Call</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="funnel-status" id="funnelStatus" role="status" aria-live="polite"></div>
                 </div>
             </section>
 
@@ -1346,7 +1416,7 @@
 
     <script>
         (function () {
-            const totalSteps = 6;
+            const totalSteps = 7;
             const state = {
                 industry: "",
                 stage: "",
@@ -1421,17 +1491,12 @@
                 progressLabel.textContent = "Step " + stepNum + " of " + totalSteps;
                 progressFill.style.width = ((stepNum / totalSteps) * 100).toFixed(2) + "%";
 
-                // Step 1: full sharp video. Steps 2–6: fade out, pause & hide video completely for zero lag
+                // Step 1: full sharp video. Steps 2–7: fade out, pause & hide video completely for zero lag
                 const isIntro = stepNum === 1;
                 document.body.classList.toggle("is-intro-step", isIntro);
                 document.body.classList.toggle("is-funnel-blurred", !isIntro);
                 document.body.classList.toggle("is-step-6", stepNum === 6);
-                if (stepNum !== 6) {
-                    const step6 = document.getElementById("step-6");
-                    if (step6) step6.classList.remove("is-booking-open");
-                    const bw = document.getElementById("bookingFormWrap");
-                    if (bw) bw.classList.remove("is-visible");
-                }
+                document.body.classList.toggle("is-step-7", stepNum === 7);
 
                 if (introVideo && introVideoWrap) {
                     clearTimeout(hideVideoTimer);
@@ -1729,44 +1794,16 @@
                 matchedVideo.src = chosen.src;
                 matchedVideo.load();
 
-                // Populate safe text recap
-                const recap = document.getElementById("funnelRecap");
-                recap.innerHTML = "";
-                [
-                    ["Industry / Niche", state.industry],
-                    ["Business Stage", state.stage.split(" — ")[0]],
-                    ["Main Bottleneck", state.bottleneckText.split(" — ")[0]],
-                    ["90-Day Goal", state.goal]
-                ].forEach(([k, v]) => {
-                    const box = document.createElement("div");
-                    box.className = "funnel-recap-item";
-                    const ke = document.createElement("div");
-                    ke.className = "funnel-recap-key";
-                    ke.textContent = k;
-                    const ve = document.createElement("div");
-                    ve.className = "funnel-recap-val";
-                    ve.textContent = v;
-                    box.appendChild(ke);
-                    box.appendChild(ve);
-                    recap.appendChild(box);
-                });
-
+                // All 4 answers remain stored in `state` and sent to Info@thewhiteravens.com via funnel.php
                 goToStep(6);
                 matchedVideo.play().catch(() => {});
             });
 
-            // Swap cleanly between Step 6 Video View and Discovery Booking Form inside 100vh
-            const step6Section = document.getElementById("step-6");
-            const bookingWrap = document.getElementById("bookingFormWrap");
+            // Step 6 -> Step 7 (Separate Discovery Call Email Section)
             document.getElementById("revealBookingBtn").addEventListener("click", () => {
                 if (matchedVideo) matchedVideo.pause();
-                step6Section.classList.add("is-booking-open");
-                bookingWrap.classList.add("is-visible");
-                setTimeout(() => document.getElementById("leadName").focus(), 200);
-            });
-            document.getElementById("backToVideoBtn").addEventListener("click", () => {
-                bookingWrap.classList.remove("is-visible");
-                step6Section.classList.remove("is-booking-open");
+                goToStep(7);
+                setTimeout(() => document.getElementById("leadName").focus(), 220);
             });
 
             // Submit Lead + All Answers to funnel.php (Info@thewhiteravens.com)
