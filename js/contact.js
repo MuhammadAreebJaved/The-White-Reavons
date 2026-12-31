@@ -7,6 +7,10 @@ Function Contact Formular
 		if( $('#contact-formular').length > 0 ){
 			
 			$('#contactform').submit(function(){
+				if ($('#contact-consent').length > 0 && !$('#contact-consent').is(':checked')) {
+					$('#message').html('<div class="error_message">Attention! Please agree to our Terms of Service, Privacy Policy, and Refund Policy to continue.</div>').slideDown('slow');
+					return false;
+				}
 				var action = $(this).attr('action');
 				$("#message").slideUp(750,function() {
 					$('#message').hide();
@@ -15,14 +19,21 @@ Function Contact Formular
 						name: $('#name').val(),
 						email: $('#email').val(),
 						comments: $('#comments').val(),
-						verify: $('#verify').val()
+						verify: $('#verify').val(),
+						consent: $('#contact-consent').is(':checked') ? '1' : '0'
 					},
 					function(data){
 						document.getElementById('message').innerHTML = data;
 						$('#message').slideDown('slow');
 						$('#contactform img.loader').fadeOut('slow',function(){$(this).remove()});
 						$('#submit').removeAttr('disabled');
-						if(data.match('success') != null) $('#contactform').slideUp('slow');		
+						if(data.match('success') != null) {
+							$('#contactform').slideUp('slow');
+							if (window.twrTrack) {
+								window.twrTrack('Lead', { content_name: 'Contact Page Form', form_type: 'contact' }, true);
+								window.twrTrack('ContactFormSubmit', { page_path: '/contact' }, false);
+							}
+						}		
 					}
 				);		
 				});		

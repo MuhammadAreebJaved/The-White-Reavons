@@ -589,8 +589,36 @@
         #step-7 .funnel-input,
         #step-7 .cselect-trigger { padding: 11px 15px; font-size: 13.5px; }
         #step-7 .cselect-chevron { width: 22px; height: 22px; font-size: 10px; }
-        #step-7 .funnel-actions { margin-top: 12px; }
-        #step-7 .funnel-error { min-height: 14px; margin: 6px 0 0; }
+        #step-7 .funnel-actions { margin-top: 10px; }
+        #step-7 .funnel-error { min-height: 12px; margin: 4px 0 0; }
+        .funnel-consent-wrap {
+            margin-top: 10px;
+            text-align: left;
+        }
+        .funnel-consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: rgba(255,255,255,0.68);
+            cursor: pointer;
+        }
+        .funnel-consent-label input[type="checkbox"] {
+            flex: 0 0 15px;
+            width: 15px;
+            height: 15px;
+            margin: 1px 0 0;
+            accent-color: #FE6A01;
+            cursor: pointer;
+        }
+        .funnel-consent-label a {
+            color: #FFFFFF;
+            text-decoration: underline;
+            text-decoration-color: rgba(254,106,1,0.7);
+            text-underline-offset: 2px;
+        }
+        .funnel-consent-label a:hover { color: #FE6A01; }
         .funnel-grid-span {
             grid-column: 1 / -1;
             width: 100%;
@@ -1063,20 +1091,26 @@
             right: 0;
             z-index: 5;
             width: 100%;
-            padding: 14px 40px;
+            padding: 10px 32px;
             border-top: 1px solid rgba(255,255,255,0.08);
-            background: rgba(2,2,3,0.45);
+            background: rgba(2,2,3,0.58);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            font-size: 12.5px;
+            gap: 10px 20px;
+            font-size: 11.5px;
+            line-height: 1.35;
             color: rgba(255,255,255,0.55);
             flex-wrap: wrap;
         }
+        .funnel-footer-meta {
+            text-align: center;
+            color: rgba(255,255,255,0.52);
+            flex: 1 1 auto;
+        }
         .funnel-footer a {
-            color: #FFFFFF;
+            color: rgba(255,255,255,0.88);
             text-decoration: none;
             transition: color 0.2s;
         }
@@ -1478,6 +1512,13 @@
                             </div>
                         </div>
 
+                        <div class="funnel-consent-wrap">
+                            <label class="funnel-consent-label" for="funnelConsent">
+                                <input type="checkbox" id="funnelConsent" name="consent" value="1" required>
+                                <span>I agree to the <a href="terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="refund-policy" target="_blank" rel="noopener">Refund Policy</a>, and consent to The White Ravens contacting me regarding my inquiry.</span>
+                            </label>
+                        </div>
+
                         <p class="funnel-error" id="error-step-6"></p>
 
                         <div class="funnel-actions">
@@ -1500,9 +1541,15 @@
     </main>
 
     <footer class="funnel-footer">
-        <div>2026 &copy; <a href="https://www.thewhiteravens.com/" target="_blank" rel="noopener noreferrer">The White Ravens</a>. All rights reserved.</div>
+        <div>2026 &copy; <a href="https://www.thewhiteravens.com/" target="_blank" rel="noopener noreferrer">The White Ravens</a>.</div>
+        <div class="funnel-footer-meta">
+            H No. 152, Block-C, Phase-2, Gillani Park, Shadab Colony, Lahore, Punjab, Pakistan &middot; <a href="tel:+923090469996">+92 309 0469996</a> &middot;
+            <a href="privacy-policy">Privacy Policy</a> &middot;
+            <a href="terms">Terms of Service</a> &middot;
+            <a href="refund-policy">Refund Policy</a>
+        </div>
         <div>
-            <a href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" target="_blank" rel="noopener noreferrer">Find Us &middot; Instagram (Ig)</a>
+            <a href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" target="_blank" rel="noopener noreferrer">Instagram (Ig)</a>
         </div>
     </footer>
 
@@ -1650,7 +1697,10 @@
             });
 
             // Step 1 -> Step 2
-            document.getElementById("startFunnelBtn").addEventListener("click", () => goToStep(2));
+            document.getElementById("startFunnelBtn").addEventListener("click", () => {
+                if (window.twrTrack) window.twrTrack("FunnelStart", { step_number: 1 }, false);
+                goToStep(2);
+            });
 
             // Back buttons
             document.querySelectorAll("[data-prev]").forEach(btn => {
@@ -1838,6 +1888,7 @@
                 }
                 err.textContent = "";
                 state.industry = sel === "Other" ? "Other: " + other : sel;
+                if (window.twrTrack) window.twrTrack("FunnelStepComplete", { step_number: 2, step_name: "Industry", answer: state.industry }, false);
                 goToStep(3);
             });
 
@@ -1858,6 +1909,7 @@
                     return;
                 }
                 err.textContent = "";
+                if (window.twrTrack) window.twrTrack("FunnelStepComplete", { step_number: 3, step_name: "Business Stage", answer: state.stage }, false);
                 goToStep(4);
             });
 
@@ -1878,6 +1930,7 @@
                 err.textContent = "";
                 state.bottleneckKey = key;
                 state.bottleneckText = key === "other" ? "Other: " + other : selEl.options[selEl.selectedIndex].text;
+                if (window.twrTrack) window.twrTrack("FunnelStepComplete", { step_number: 4, step_name: "Growth Bottleneck", answer: state.bottleneckText }, false);
                 goToStep(5);
             });
 
@@ -1907,12 +1960,32 @@
                 matchedVideo.load();
 
                 // All 4 answers remain stored in `state` and sent to Info@thewhiteravens.com via funnel.php
+                if (window.twrTrack) {
+                    window.twrTrack("FunnelStepComplete", { step_number: 5, step_name: "90-Day Goal", answer: state.goal }, false);
+                    window.twrTrack("FunnelVideoMatched", { video_title: chosen.badge, bottleneck: state.bottleneckKey }, false);
+                    window.twrTrack("ViewContent", { content_name: "Funnel Presentation: " + chosen.badge, content_category: "Funnel Video" }, true);
+                }
                 goToStep(6);
                 matchedVideo.play().catch(() => {});
             });
 
+            // Track first manual/auto play of matched presentation video per step visit
+            let videoPlayTrackedSrc = "";
+            if (matchedVideo) {
+                matchedVideo.addEventListener("play", () => {
+                    const curSrc = matchedVideo.currentSrc || matchedVideo.src || "";
+                    if (curSrc && curSrc !== videoPlayTrackedSrc) {
+                        videoPlayTrackedSrc = curSrc;
+                        if (window.twrTrack) {
+                            window.twrTrack("FunnelVideoPlay", { video_title: state.videoTitle, bottleneck: state.bottleneckKey }, false);
+                        }
+                    }
+                });
+            }
+
             // Step 6 -> Step 7 (Separate Discovery Call Email Section)
             document.getElementById("revealBookingBtn").addEventListener("click", () => {
+                if (window.twrTrack) window.twrTrack("DiscoveryCallClick", { video_title: state.videoTitle }, false);
                 if (matchedVideo) matchedVideo.pause();
                 goToStep(7);
                 setTimeout(() => document.getElementById("leadName").focus(), 220);
@@ -1953,6 +2026,11 @@
                     err.textContent = "Please specify your role or designation.";
                     return;
                 }
+                const consentChecked = document.getElementById("funnelConsent").checked;
+                if (!consentChecked) {
+                    err.textContent = "Please agree to our Terms of Service, Privacy Policy, and Refund Policy.";
+                    return;
+                }
                 const roleValue = roleSel === "Other" ? "Other: " + roleOther : roleSel;
                 err.textContent = "";
                 statusBox.className = "funnel-status";
@@ -1966,6 +2044,7 @@
                     email: email,
                     monthly_revenue: monthlyRevenue,
                     role: roleValue,
+                    consent: true,
                     industry: state.industry,
                     stage: state.stage,
                     bottleneck: state.bottleneckText,
@@ -1981,6 +2060,25 @@
                     });
                     const data = await res.json();
                     if (res.ok && data.ok) {
+                        if (window.twrTrack) {
+                            window.twrTrack("Lead", {
+                                content_name: "Growth Funnel Discovery Call",
+                                content_category: state.bottleneckKey || "funnel",
+                                industry: state.industry,
+                                stage: state.stage,
+                                monthly_revenue: monthlyRevenue,
+                                role: roleValue
+                            }, true);
+                            window.twrTrack("FunnelLeadSubmit", {
+                                industry: state.industry,
+                                stage: state.stage,
+                                bottleneck: state.bottleneckText,
+                                goal: state.goal,
+                                monthly_revenue: monthlyRevenue,
+                                role: roleValue,
+                                video_title: state.videoTitle
+                            }, false);
+                        }
                         leadForm.style.display = "none";
                         statusBox.className = "funnel-status is-success";
                         statusBox.textContent = data.message;
@@ -2153,5 +2251,6 @@
             })();
         })();
     </script>
+    <script src="js/pixel-events.js"></script>
 </body>
 </html>

@@ -18,6 +18,7 @@ $name     = isset($_POST['name']) ? cleanHeader(strip_tags($_POST['name'])) : ''
 $email    = isset($_POST['email']) ? cleanHeader($_POST['email']) : '';
 $comments = isset($_POST['comments']) ? trim($_POST['comments']) : '';
 $verify   = isset($_POST['verify']) ? trim($_POST['verify']) : '';
+$consent  = isset($_POST['consent']) ? trim($_POST['consent']) : '';
 
 if ($name === '') {
 	echo '<div class="error_message">Attention! You must enter your name.</div>';
@@ -33,6 +34,9 @@ if ($name === '') {
 	exit();
 } else if ($verify !== '4') {
 	echo '<div class="error_message">Attention! The verification number you entered is incorrect.</div>';
+	exit();
+} else if ($consent !== '1') {
+	echo '<div class="error_message">Attention! Please agree to the Terms of Service, Privacy Policy, and Refund Policy.</div>';
 	exit();
 }
 

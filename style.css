@@ -4170,3 +4170,369 @@ html,body {
 		display:block;
 	}
 }
+
+/* ==========================================================================
+   TWR Custom Fixes: Mobile Horizontal Overflow Removal & Mobile/Dual CTAs
+   ========================================================================== */
+
+/* Dual CTA row helper (e.g., Home Work Done + Get Started) */
+.cta-dual-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.cta-dual-box .button-box {
+	margin: 0;
+}
+
+/* Mobile-only hamburger menu Get Started item (hidden on desktop) */
+.mobile-cta-item {
+	display: none !important;
+}
+
+/* Prevent accidental horizontal overflow globally on touch devices */
+@media only screen and (max-width: 1024px) {
+	html,
+	body {
+		overflow-x: hidden !important;
+		max-width: 100% !important;
+	}
+	#content-scroll,
+	#content-scroll .scroll-content,
+	#main,
+	#main-content,
+	#main-page-content,
+	#hero,
+	#hero-interaction,
+	#project-nav,
+	#page-nav,
+	.content-row,
+	.next-project-image-wrapper,
+	.snap-slider-images,
+	.snap-slider-images .img-mask {
+		overflow-x: clip !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+	.next-project-image-wrapper,
+	.snap-slider-images .img-mask {
+		overflow: hidden !important;
+	}
+	/* Fix header burger right-edge overhang (-10px caused horizontal overflow on 390px) */
+	.button-wrap.right.menu,
+	.button-wrap.right.menu.burger-lines {
+		right: 0 !important;
+	}
+	#hero-footer .button-wrap.left.scroll-down {
+		left: 0 !important;
+	}
+	/* Show Get Started inside mobile hamburger menu */
+	.mobile-cta-item {
+		display: block !important;
+		margin-top: 12px;
+	}
+	.mobile-cta-item a {
+		color: #FE6A01 !important;
+	}
+	/* Show compact Get Started pill in mobile/tablet header next to burger */
+	.clapat-header .header-button {
+		display: flex !important;
+		align-items: center;
+		position: absolute !important;
+		right: 118px;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 30;
+		pointer-events: initial !important;
+		margin: 0 !important;
+	}
+	.clapat-header .header-button .button-icon-link {
+		height: 36px;
+		line-height: 34px;
+		border-width: 1px;
+		border-color: rgba(255, 255, 255, 0.55);
+		background: rgba(0, 0, 0, 0.45);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		box-shadow: none;
+		padding: 0 15px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.clapat-header .header-button .icon-wrap-scale {
+		display: none !important;
+	}
+	.clapat-header .header-button .button-text {
+		display: block !important;
+		opacity: 1 !important;
+		pointer-events: initial !important;
+		line-height: 1;
+		margin: 0 !important;
+		padding: 0 !important;
+		position: static !important;
+	}
+	.clapat-header .header-button .button-text span {
+		font-size: 12px !important;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		color: #FFFFFF !important;
+		white-space: nowrap;
+		display: inline-block;
+		transform: none !important;
+	}
+	.clapat-header .header-button .button-text span::before {
+		display: none !important;
+	}
+	.clapat-header.white-header .header-button .button-icon-link {
+		border-color: rgba(0, 0, 0, 0.45);
+		background: rgba(255, 255, 255, 0.7);
+	}
+	.clapat-header.white-header .header-button .button-text span {
+		color: #000000 !important;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.clapat-header .header-button {
+		right: 68px;
+	}
+	.clapat-header .header-button .button-icon-link {
+		height: 32px;
+		line-height: 30px;
+		padding: 0 12px;
+	}
+	.clapat-header .header-button .button-text span {
+		font-size: 11.5px !important;
+	}
+	#copy-email {
+		font-size: clamp(16px, 4.9vw, 26px) !important;
+		max-width: 100%;
+		box-sizing: border-box;
+		padding: 0 12px;
+		white-space: nowrap !important;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+/* ==========================================================================
+   TWR Legal Pages, Extended Footer (Address + Phone + Links) & Consent Box
+   ========================================================================== */
+
+.hero-small {
+	min-height: 46vh;
+}
+.legal-doc {
+	max-width: 820px;
+	margin: 0 auto;
+	text-align: left;
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 15.5px;
+	line-height: 1.75;
+}
+.legal-doc .legal-meta {
+	padding: 20px 24px;
+	margin-bottom: 32px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.04);
+}
+.legal-doc .legal-meta p {
+	margin: 0 0 6px;
+	font-size: 14.5px;
+	color: rgba(255, 255, 255, 0.82);
+}
+.legal-doc .legal-meta p:last-child {
+	margin-bottom: 0;
+}
+.legal-doc h2 {
+	font-size: 22px;
+	font-weight: 600;
+	color: #FFFFFF;
+	margin: 34px 0 12px;
+	letter-spacing: -0.015em;
+}
+.legal-doc p {
+	margin: 0 0 16px;
+	color: rgba(255, 255, 255, 0.8);
+}
+.legal-doc ul {
+	margin: 0 0 20px 20px;
+	padding: 0;
+	list-style: disc;
+}
+.legal-doc li {
+	margin-bottom: 10px;
+	color: rgba(255, 255, 255, 0.82);
+}
+.legal-doc strong {
+	color: #FFFFFF;
+}
+.legal-doc a {
+	color: #FE6A01;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(254, 106, 1, 0.4);
+	transition: opacity 0.2s;
+}
+.legal-doc a:hover {
+	opacity: 0.8;
+}
+
+/* Extended Footer with Registered Address, Phone & Legal Links */
+.clapat-footer.twr-legal-footer {
+	height: auto !important;
+	min-height: 132px;
+	padding: 26px 0 28px;
+}
+.clapat-footer.twr-legal-footer #footer-container {
+	position: relative !important;
+	height: auto !important;
+	margin: 0 auto !important;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	box-sizing: border-box;
+}
+.clapat-footer.twr-legal-footer .footer-middle {
+	position: relative !important;
+	left: auto !important;
+	width: auto !important;
+	height: auto !important;
+	display: block !important;
+	flex: 1 1 auto;
+	text-align: center;
+	margin: 0 auto;
+	padding: 0 12px;
+	box-sizing: border-box;
+}
+.clapat-footer.twr-legal-footer .copyright {
+	display: block;
+	line-height: 1.5;
+	margin-bottom: 4px;
+}
+.footer-address {
+	font-size: 12px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.62);
+	margin: 4px 0 6px;
+}
+.footer-address a {
+	color: rgba(255, 255, 255, 0.88);
+	text-decoration: none;
+}
+.footer-address a:hover {
+	color: #FE6A01;
+}
+.footer-legal-links {
+	font-size: 12px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.45);
+}
+.footer-legal-links a {
+	color: rgba(255, 255, 255, 0.78);
+	text-decoration: none;
+	margin: 0 4px;
+	transition: color 0.2s;
+}
+.footer-legal-links a:hover {
+	color: #FE6A01;
+}
+.clapat-footer.twr-legal-footer #backtotop,
+.clapat-footer.twr-legal-footer .socials-wrap {
+	float: none !important;
+	margin: 0 !important;
+	flex: 0 0 auto;
+	transform: none !important;
+	-webkit-transform: none !important;
+}
+
+@media only screen and (max-width: 1024px) {
+	.clapat-footer.twr-legal-footer {
+		padding: 24px 20px 30px;
+	}
+	.clapat-footer.twr-legal-footer #footer-container {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 0 !important;
+		gap: 14px;
+	}
+	.clapat-footer.twr-legal-footer .footer-middle {
+		order: 1;
+		width: 100% !important;
+		padding: 0;
+		height: auto !important;
+	}
+	.clapat-footer.twr-legal-footer .copyright {
+		height: auto !important;
+		white-space: normal !important;
+		overflow: visible !important;
+		text-align: center !important;
+		line-height: 1.5 !important;
+		margin: 0 auto 6px !important;
+	}
+	.clapat-footer.twr-legal-footer .socials-wrap {
+		order: 2;
+		position: static !important;
+		width: auto !important;
+		height: auto !important;
+		right: auto !important;
+		left: auto !important;
+		top: auto !important;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.clapat-footer.twr-legal-footer #backtotop {
+		order: 3;
+		position: static !important;
+		left: auto !important;
+		right: auto !important;
+		top: auto !important;
+		margin: 0 auto !important;
+	}
+	.legal-doc {
+		font-size: 14.5px;
+		padding: 0 6px;
+	}
+	.legal-doc .legal-meta {
+		padding: 16px 18px;
+	}
+}
+
+/* Consent Checkbox — Contact Form */
+.contact-consent-wrap {
+	max-width: 680px;
+	margin: 22px auto 26px;
+	text-align: left;
+}
+.contact-consent-label {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.72);
+	cursor: pointer;
+}
+.contact-consent-label input[type="checkbox"] {
+	flex: 0 0 17px;
+	width: 17px;
+	height: 17px;
+	margin: 2px 0 0;
+	accent-color: #FE6A01;
+	cursor: pointer;
+}
+.contact-consent-label a {
+	color: #FFFFFF;
+	text-decoration: underline;
+	text-decoration-color: rgba(254, 106, 1, 0.75);
+	text-underline-offset: 2px;
+}
+.contact-consent-label a:hover {
+	color: #FE6A01;
+}

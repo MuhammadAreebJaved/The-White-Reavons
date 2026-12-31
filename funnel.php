@@ -31,6 +31,7 @@ $phone          = cleanLine($data['phone'] ?? '');
 $email          = cleanLine($data['email'] ?? '');
 $monthlyRevenue = cleanLine($data['monthly_revenue'] ?? '');
 $role           = cleanLine($data['role'] ?? '');
+$consent        = !empty($data['consent']);
 $industry       = cleanBody($data['industry'] ?? '');
 $stage          = cleanBody($data['stage'] ?? '');
 $bottleneck     = cleanBody($data['bottleneck'] ?? '');
@@ -55,6 +56,15 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+if (!$consent) {
+    http_response_code(422);
+    echo json_encode([
+        'ok' => false,
+        'message' => 'Please agree to the Terms of Service, Privacy Policy, and Refund Policy.'
+    ]);
+    exit;
+}
+
 $toAddr   = "leads@thewhiteravens.com";
 $fromAddr = "leads@thewhiteravens.com";
 
@@ -68,7 +78,8 @@ $body .= "Business Name: " . $businessName . PHP_EOL;
 $body .= "Phone / WA:    " . $phone . PHP_EOL;
 $body .= "Email:         " . $email . PHP_EOL;
 $body .= "Monthly Rev:   " . ($monthlyRevenue !== '' ? $monthlyRevenue : 'Not selected') . PHP_EOL;
-$body .= "Role / Title:  " . ($role !== '' ? $role : 'Not selected') . PHP_EOL . PHP_EOL;
+$body .= "Role / Title:  " . ($role !== '' ? $role : 'Not selected') . PHP_EOL;
+$body .= "Consent:       Agreed to Terms, Privacy & Refund Policy" . PHP_EOL . PHP_EOL;
 $body .= "FUNNEL ANSWERS" . PHP_EOL;
 $body .= "1. Industry / Niche:     " . ($industry !== '' ? $industry : 'Not selected') . PHP_EOL;
 $body .= "2. Business Stage:       " . ($stage !== '' ? $stage : 'Not selected') . PHP_EOL;
