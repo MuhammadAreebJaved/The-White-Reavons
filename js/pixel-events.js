@@ -11,7 +11,7 @@
     'use strict';
 
     // === PASTE YOUR META PIXEL ID HERE (digits only) ===
-    var META_PIXEL_ID = '';
+    var META_PIXEL_ID = '1180040837958811';
 
     var isValidId = /^\d{8,20}$/.test(String(META_PIXEL_ID || '').trim());
     var debugEnabled = false;
