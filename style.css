@@ -4197,10 +4197,19 @@ html,body {
 	html,
 	body {
 		overflow-x: hidden !important;
+		overscroll-behavior-x: none !important;
 		max-width: 100% !important;
+		width: 100% !important;
 	}
 	#content-scroll,
-	#content-scroll .scroll-content,
+	#content-scroll .scroll-content {
+		overflow-x: hidden !important;
+		overscroll-behavior-x: none !important;
+		touch-action: pan-y;
+		max-width: 100% !important;
+		width: 100% !important;
+		box-sizing: border-box !important;
+	}
 	#main,
 	#main-content,
 	#main-page-content,
@@ -4215,6 +4224,88 @@ html,body {
 		overflow-x: clip !important;
 		max-width: 100% !important;
 		box-sizing: border-box !important;
+	}
+	/* Reset JS-injected section wrappers to exact 100% width with zero horizontal bleed */
+	.light-section-wrapper,
+	.dark-section-wrapper {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		overflow-x: clip !important;
+		box-sizing: border-box !important;
+	}
+	/* Full-bleed rows (snap-slider, flex-lists-wrapper) span exact edge-to-edge 0..100% */
+	.dark-section-container.content-max-width:has(> .content-row.full),
+	.light-section-container.content-max-width:has(> .content-row.full),
+	.dark-section-container.content-max-width:has(.flex-lists-wrapper),
+	.light-section-container.content-max-width:has(.flex-lists-wrapper) {
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+	/* Fix Know Us button-link icon rendering as a blank white square on mobile */
+	.light-content .button-link .button-icon i,
+	.dark-section .button-link .button-icon i {
+		background-color: #FFFFFF !important;
+		color: #000000 !important;
+		border-radius: 50% !important;
+		width: 28px !important;
+		height: 28px !important;
+		line-height: 28px !important;
+		text-align: center !important;
+		text-indent: 0 !important;
+		opacity: 1 !important;
+		transform: none !important;
+		-webkit-transform: none !important;
+		font-size: 12px !important;
+	}
+	/* Override full-bleed 50vw negative margins on .flex-lists-wrapper, .content-row.full, and .snap-slider-holder on mobile */
+	.flex-lists-wrapper,
+	.content-row.full,
+	.snap-slider-holder {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+	.snap-slider-images,
+	.snap-slider-images-wrapper,
+	.snap-slide,
+	.snap-slide .img-mask,
+	.snap-slide .section-image,
+	.snap-slide .hero-video-wrapper,
+	.snap-slide .hero-video-wrapper video {
+		width: 100% !important;
+		max-width: 100% !important;
+		left: 0 !important;
+		right: 0 !important;
+		box-sizing: border-box !important;
+	}
+	.snap-slide .section-image {
+		transform: none !important;
+		-webkit-transform: none !important;
+	}
+	.snap-slider-thumbs {
+		width: 100% !important;
+		left: 0 !important;
+		right: 0 !important;
+	}
+	/* Keep pinned/scrolling sections stacked cleanly inside 100% width on mobile */
+	.pinned-section {
+		overflow-x: clip !important;
+		max-width: 100% !important;
+	}
+	.pinned-section .pinned-element,
+	.pinned-section .scrolling-element {
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+	/* Preserve smooth horizontal swiping inside intentional carousels */
+	.clapat-slider,
+	.clapat-slider-viewport,
+	.clapat-slider-wrapper {
+		touch-action: pan-x pan-y;
 	}
 	.next-project-image-wrapper,
 	.snap-slider-images .img-mask {
@@ -4381,11 +4472,13 @@ html,body {
 	opacity: 0.8;
 }
 
-/* Extended Footer with Registered Address, Phone & Legal Links */
+/* Extended Footer — Polished Dead-Level 3-Column Studio Grid */
 .clapat-footer.twr-legal-footer {
 	height: auto !important;
-	min-height: 132px;
-	padding: 28px 0 30px;
+	min-height: 0 !important;
+	padding: 26px 0 28px !important;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	background: #000000;
 	overflow: visible !important;
 }
 .clapat-footer.twr-legal-footer #footer-container {
@@ -4394,30 +4487,46 @@ html,body {
 	width: 100% !important;
 	max-width: 100% !important;
 	margin: 0 auto !important;
-	padding: 0 40px !important;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
-	box-sizing: border-box;
-	flex-wrap: nowrap;
+	padding: 0 60px !important;
+	display: grid !important;
+	grid-template-columns: 1fr auto 1fr !important;
+	align-items: center !important;
+	gap: 24px !important;
+	box-sizing: border-box !important;
+}
+.clapat-footer.twr-legal-footer #backtotop {
+	justify-self: start !important;
+	float: none !important;
+	margin: 0 !important;
+	position: relative !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	transform: none !important;
+	-webkit-transform: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px;
+	height: 40px !important;
+	pointer-events: auto !important;
 }
 .clapat-footer.twr-legal-footer .footer-middle {
+	justify-self: center !important;
 	position: relative !important;
 	left: auto !important;
 	right: auto !important;
 	top: auto !important;
 	width: auto !important;
-	max-width: 720px !important;
+	max-width: 780px !important;
 	min-width: 0 !important;
 	height: auto !important;
 	display: block !important;
-	flex: 1 1 0%;
-	text-align: center;
-	margin: 0 auto;
-	padding: 0 12px;
+	text-align: center !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
 	box-sizing: border-box;
 	overflow-wrap: break-word;
+	pointer-events: auto !important;
 }
 .clapat-footer.twr-legal-footer .copyright {
 	position: static !important;
@@ -4425,68 +4534,178 @@ html,body {
 	left: auto !important;
 	right: auto !important;
 	display: block !important;
-	width: 100% !important;
-	line-height: 1.55 !important;
-	margin: 0 auto 6px !important;
+	width: auto !important;
+	line-height: 1.5 !important;
+	margin: 0 auto 4px !important;
+	padding: 0 !important;
 	height: auto !important;
 	white-space: normal !important;
 	overflow: visible !important;
 	text-align: center !important;
 	font-size: 12.5px !important;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.88) !important;
+	letter-spacing: 0.01em;
 }
 .clapat-footer.twr-legal-footer .copyright a {
 	display: inline !important;
 	white-space: normal !important;
 	position: static !important;
 	line-height: inherit !important;
+	color: inherit !important;
+	outline: none !important;
+	border: none !important;
+	text-decoration: none !important;
+	pointer-events: auto !important;
+}
+.clapat-footer.twr-legal-footer .copyright a::before,
+.clapat-footer.twr-legal-footer .copyright a::after {
+	display: none !important;
+	content: none !important;
+}
+.clapat-footer.twr-legal-footer .copyright a:hover,
+.clapat-footer.twr-legal-footer .copyright a:focus {
+	outline: none !important;
+	border: none !important;
+	text-decoration: none !important;
 }
 .footer-address {
-	font-size: 12px;
-	line-height: 1.55;
-	color: rgba(255, 255, 255, 0.65);
-	margin: 4px auto 6px;
-	max-width: 680px;
+	display: inline-block;
+	font-size: 11.5px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.5);
+	margin: 0;
 	white-space: normal !important;
 	overflow-wrap: break-word;
-	word-break: break-word;
 	text-align: center;
 }
+.footer-address::after {
+	content: "\00a0\00b7\00a0";
+	color: rgba(255, 255, 255, 0.3);
+	margin: 0 6px;
+}
 .footer-address a {
-	color: rgba(255, 255, 255, 0.9);
+	color: rgba(255, 255, 255, 0.85);
 	text-decoration: none;
 	white-space: nowrap;
+	pointer-events: auto !important;
 }
 .footer-address a:hover {
 	color: #FE6A01;
 }
 .footer-legal-links {
-	font-size: 12px;
-	line-height: 1.6;
-	color: rgba(255, 255, 255, 0.45);
+	display: inline-block;
+	font-size: 11.5px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.35);
 	white-space: normal !important;
 	text-align: center;
+	pointer-events: auto !important;
+	position: relative;
+	z-index: 5;
 }
 .footer-legal-links a {
-	color: rgba(255, 255, 255, 0.8);
+	color: rgba(255, 255, 255, 0.72);
 	text-decoration: none;
 	margin: 0 4px;
 	white-space: nowrap;
-	transition: color 0.2s;
+	transition: color 0.2s ease;
+	pointer-events: auto !important;
+	cursor: pointer;
 }
 .footer-legal-links a:hover {
 	color: #FE6A01;
 }
-.clapat-footer.twr-legal-footer #backtotop,
+/* Clean inline right-side social row (fixes 160px height drift) */
 .clapat-footer.twr-legal-footer .socials-wrap {
+	justify-self: end !important;
 	float: none !important;
 	margin: 0 !important;
-	flex: 0 0 auto;
-	transform: none !important;
-	-webkit-transform: none !important;
+	padding: 0 !important;
+	width: auto !important;
+	height: 40px !important;
 	position: relative !important;
 	top: auto !important;
 	left: auto !important;
 	right: auto !important;
+	transform: none !important;
+	-webkit-transform: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 10px;
+	pointer-events: auto !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap:hover {
+	transform: none !important;
+	-webkit-transform: none !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials-icon {
+	display: none !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials-text {
+	position: static !important;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1 !important;
+	font-size: 12px !important;
+	color: rgba(255, 255, 255, 0.55) !important;
+	opacity: 1 !important;
+	transform: none !important;
+	-webkit-transform: none !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials-text::before,
+.clapat-footer.twr-legal-footer .socials-wrap .socials-text::after {
+	display: none !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials {
+	position: static !important;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	height: auto !important;
+	width: auto !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	opacity: 1 !important;
+	transform: none !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials li {
+	margin: 0 !important;
+	opacity: 1 !important;
+	transform: none !important;
+	-webkit-transform: none !important;
+	display: inline-flex !important;
+	align-items: center !important;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials li a {
+	width: 32px !important;
+	height: 32px !important;
+	line-height: 30px !important;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	font-size: 11.5px !important;
+	color: #FFFFFF !important;
+	opacity: 1 !important;
+	text-align: center;
+	transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.clapat-footer.twr-legal-footer .socials-wrap .socials li a:hover {
+	border-color: #FE6A01;
+	background: #FE6A01;
+	color: #FFFFFF !important;
+}
+@media only screen and (max-width: 1024px) {
+	.footer-address {
+		display: block;
+		margin: 4px auto 4px;
+	}
+	.footer-address::after {
+		display: none;
+	}
+	.footer-legal-links {
+		display: block;
+	}
 }
 
 /* Home How We Work — minimal hairline editorial list (matches theme design language) */
@@ -4548,19 +4767,22 @@ html,body {
 
 @media only screen and (max-width: 1024px) {
 	.clapat-footer.twr-legal-footer {
-		padding: 24px 20px 30px;
+		padding: 26px 20px 30px !important;
 	}
 	.clapat-footer.twr-legal-footer #footer-container {
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: center !important;
+		justify-content: center !important;
+		text-align: center !important;
 		padding: 0 !important;
-		gap: 14px;
+		gap: 14px !important;
 	}
 	.clapat-footer.twr-legal-footer .footer-middle {
 		order: 1;
+		justify-self: center !important;
 		width: 100% !important;
-		padding: 0;
+		padding: 0 !important;
 		height: auto !important;
 	}
 	.clapat-footer.twr-legal-footer .copyright {
@@ -4573,13 +4795,14 @@ html,body {
 	}
 	.clapat-footer.twr-legal-footer .socials-wrap {
 		order: 2;
+		justify-self: center !important;
 		position: static !important;
 		width: auto !important;
 		height: auto !important;
 		right: auto !important;
 		left: auto !important;
 		top: auto !important;
-		display: inline-flex;
+		display: inline-flex !important;
 		align-items: center;
 		justify-content: center;
 	}

@@ -285,7 +285,7 @@
         /* Funnel Shell — Exact 100vh Centered Viewport Above Aurora & Ravens */
         .funnel-main {
             height: 100vh;
-            padding: 76px 24px 58px;
+            padding: 64px 24px 44px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1083,7 +1083,7 @@
             color: #FFD7BF;
         }
 
-        /* Footer — Fixed Bottom Bar (zero flow height, never pushes scrollbar) */
+        /* Footer — Ultra-Slim Single Fixed Bottom Bar (zero forced scroll on desktop) */
         .funnel-footer {
             position: fixed;
             bottom: 0;
@@ -1091,26 +1091,26 @@
             right: 0;
             z-index: 5;
             width: 100%;
-            padding: 10px 32px;
+            height: 36px;
+            padding: 0 28px;
             border-top: 1px solid rgba(255,255,255,0.08);
-            background: rgba(2,2,3,0.58);
+            background: rgba(2,2,3,0.68);
             backdrop-filter: blur(8px);
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            justify-content: space-between;
-            gap: 6px 16px;
+            gap: 12px;
             font-size: 11px;
-            line-height: 1.4;
+            line-height: 1;
             color: rgba(255,255,255,0.55);
-            flex-wrap: wrap;
+            white-space: nowrap;
         }
+        .funnel-footer > div:first-child { justify-self: start; }
+        .funnel-footer > div:last-child { justify-self: end; }
         .funnel-footer-meta {
+            justify-self: center;
             text-align: center;
             color: rgba(255,255,255,0.58);
-            flex: 1 1 320px;
-            max-width: 100%;
-            overflow-wrap: break-word;
-            white-space: normal;
         }
         .funnel-footer a {
             color: rgba(255,255,255,0.88);
@@ -1118,6 +1118,23 @@
             transition: color 0.2s;
         }
         .funnel-footer a:hover { color: #FE6A01; }
+
+        @media (max-height: 760px) and (min-width: 769px) {
+            .funnel-header { padding: 11px 32px; }
+            .funnel-header img { height: 32px; }
+            .funnel-main { padding: 58px 20px 42px; }
+            .funnel-progress-wrap { margin-bottom: 10px; }
+            .funnel-card.funnel-card-wide { padding: 18px 26px 16px; }
+            #step-7 .funnel-card-icon { width: 26px; height: 26px; margin-bottom: 6px; }
+            #step-7 .funnel-subtext { margin-bottom: 10px; font-size: 12.5px; }
+            #step-7 .funnel-form-grid { gap: 8px 14px; }
+            #step-7 .funnel-input,
+            #step-7 .cselect-trigger { padding: 9px 13px; font-size: 13px; }
+            .funnel-consent-wrap { margin-top: 8px; }
+            #step-7 .funnel-actions { margin-top: 8px; }
+            #step-7 .funnel-btn-primary,
+            #step-7 .funnel-btn-secondary { padding: 11px 22px; font-size: 13px; }
+        }
 
         @media (max-width: 768px) {
             html, body {
@@ -1127,14 +1144,19 @@
                 min-height: 100dvh;
                 -webkit-overflow-scrolling: touch;
             }
+            body {
+                display: flex;
+                flex-direction: column;
+            }
             body.is-intro-step {
+                display: block;
                 overflow: hidden;
                 height: 100dvh;
                 min-height: 100dvh;
             }
-            .funnel-header { padding: 14px 18px; }
-            .funnel-header img { height: 30px; }
-            .funnel-header-cta { padding: 8px 15px; font-size: 12px; }
+            .funnel-header { padding: 12px 16px; }
+            .funnel-header img { height: 28px; }
+            .funnel-header-cta { padding: 7px 14px; font-size: 11.5px; }
             .funnel-nav { display: none; }
             .intro-bottom-bar {
                 bottom: max(28px, env(safe-area-inset-bottom));
@@ -1148,18 +1170,20 @@
                 font-size: 13px;
             }
             .funnel-main {
+                flex: 1 0 auto;
                 height: auto;
-                min-height: calc(100dvh - 52px);
-                padding: 84px 16px 28px;
+                min-height: 0;
+                padding: 66px 14px 14px;
                 overflow: visible;
-                justify-content: flex-start;
+                justify-content: center;
             }
             body.is-intro-step .funnel-main {
                 height: 100dvh;
                 min-height: 100dvh;
                 padding: 0;
             }
-            .funnel-card { padding: 24px 18px; border-radius: 22px; }
+            .funnel-card { padding: 20px 16px; border-radius: 20px; }
+            .funnel-card.funnel-card-wide { padding: 18px 16px 16px; }
             #step-6 .funnel-video-frame {
                 width: 100%;
                 max-width: 100%;
@@ -1169,16 +1193,27 @@
             .funnel-actions { gap: 10px; }
             .funnel-btn-primary,
             .funnel-btn-secondary {
-                padding: 13px 18px;
-                font-size: 13.5px;
+                padding: 12px 18px;
+                font-size: 13px;
             }
-            .funnel-form-grid { grid-template-columns: 1fr; gap: 10px; }
+            .funnel-form-grid { grid-template-columns: 1fr; gap: 9px; }
             .funnel-footer {
                 position: static;
-                padding: 16px 18px max(16px, env(safe-area-inset-bottom));
+                flex: 0 0 auto;
+                display: flex;
+                height: auto;
+                padding: 8px 12px max(8px, env(safe-area-inset-bottom));
                 justify-content: center;
+                flex-wrap: wrap;
+                white-space: normal;
                 text-align: center;
-                font-size: 12px;
+                font-size: 10px;
+                line-height: 1.4;
+                gap: 2px 8px;
+            }
+            .funnel-footer-meta {
+                flex: 1 1 100%;
+                white-space: normal;
             }
         }
     </style>
@@ -1546,13 +1581,13 @@
     <footer class="funnel-footer">
         <div>2027 &copy; <a href="https://www.thewhiteravens.com/" target="_blank" rel="noopener noreferrer">THE WHITE RAVENS (SMC-PRIVATE) LIMITED</a></div>
         <div class="funnel-footer-meta">
-            H No. 152, Block-C, Phase-2, Gillani Park, Shadab Colony, Lahore, Punjab, Pakistan &middot; <a href="tel:+923090469996">+92 309 0469996</a> &middot;
-            <a href="privacy-policy">Privacy Policy</a> &middot;
-            <a href="terms">Terms of Service</a> &middot;
-            <a href="refund-policy">Refund Policy</a>
+            Shadab Colony, Lahore, Pakistan &middot;
+            <a href="privacy-policy">Privacy</a> &middot;
+            <a href="terms">Terms</a> &middot;
+            <a href="refund-policy">Refunds</a>
         </div>
         <div>
-            <a href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" target="_blank" rel="noopener noreferrer">Instagram (Ig)</a>
+            <a href="https://www.instagram.com/thewhiteravensagency?fqnt=OHhqM2szd2IyZ2Z6" target="_blank" rel="noopener noreferrer">Ig</a>
         </div>
     </footer>
 
