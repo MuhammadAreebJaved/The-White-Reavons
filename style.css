@@ -4489,59 +4489,33 @@ html,body {
 	right: auto !important;
 }
 
-/* Home Services & How We Work Sections (native dark-theme aesthetic) */
-.twr-section-intro {
-	max-width: 680px;
-	margin: 0 auto 44px;
-	text-align: center;
+/* Home How We Work — minimal hairline editorial list (matches theme design language) */
+.twr-process-list {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
-.twr-section-intro p {
-	color: rgba(255, 255, 255, 0.68);
-	margin: 12px 0 0;
-	font-size: 15px;
-	line-height: 1.65;
+.twr-process-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 28px;
+	padding: 34px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
-.twr-info-grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 20px;
-	max-width: 1180px;
-	margin: 0 auto;
-	text-align: left;
-}
-.twr-info-grid.twr-steps-grid {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.twr-info-card {
-	padding: 28px 24px;
-	border: 1px solid rgba(255, 255, 255, 0.12);
-	border-radius: 16px;
-	background: rgba(255, 255, 255, 0.025);
-	box-sizing: border-box;
-	transition: border-color 0.25s ease, background 0.25s ease;
-}
-.twr-info-card:hover {
-	border-color: rgba(254, 106, 1, 0.55);
-	background: rgba(255, 255, 255, 0.04);
-}
-.twr-info-num {
-	display: inline-block;
-	font-size: 11.5px;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: #FE6A01;
-	margin-bottom: 10px;
-}
-.twr-info-card h5 {
-	font-size: 18px;
-	font-weight: 600;
-	color: #FFFFFF;
-	margin: 0 0 10px;
-	line-height: 1.3;
-}
-.twr-info-card p {
+.twr-process-num {
+	flex: 0 0 36px;
 	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.45);
+	padding-top: 4px;
+}
+.twr-process-item h5 {
+	font-size: clamp(20px, 2vw, 26px);
+	font-weight: 500;
+	color: #FFFFFF;
+	margin: 0 0 8px;
+	line-height: 1.25;
+}
+.twr-process-item p {
+	font-size: 15px;
 	line-height: 1.6;
 	color: rgba(255, 255, 255, 0.68);
 	margin: 0;
@@ -4562,20 +4536,13 @@ html,body {
 	max-width: 320px;
 	margin: 0 auto;
 }
-@media only screen and (max-width: 1024px) {
-	.twr-info-grid,
-	.twr-info-grid.twr-steps-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
 @media only screen and (max-width: 767px) {
-	.twr-info-grid,
-	.twr-info-grid.twr-steps-grid {
-		grid-template-columns: 1fr;
-		gap: 14px;
+	.twr-process-item {
+		gap: 16px;
+		padding: 24px 0;
 	}
-	.twr-info-card {
-		padding: 22px 18px;
+	.twr-process-num {
+		flex: 0 0 28px;
 	}
 }
 
