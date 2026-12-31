@@ -519,25 +519,29 @@ Function Page Load
 				paused: true,			
 			});
 		
-			tl.to('.percentage-first span', {
-				y: 0,
-				duration: 0.4,
-				ease: 'expo.out',
-		
-			}, 0.05)
-		
-			tl.to('.number_2', {
-				yPercent: -900,
-				duration: 0.5,
-				ease: 'expo.inOut'
-			}, 0.05)
-		
-			tl.to('.number_3', {
-				yPercent: -900,
-				duration: 0.55,
-				ease: 'expo.inOut'
-		
-			}, 0.08)
+			if ($('.percentage-first span').length) {
+				tl.to('.percentage-first span', {
+					y: 0,
+					duration: 0.4,
+					ease: 'expo.out',
+				}, 0.05);
+			}
+
+			if ($('.number_2').length) {
+				tl.to('.number_2', {
+					yPercent: -900,
+					duration: 0.5,
+					ease: 'expo.inOut'
+				}, 0.05);
+			}
+
+			if ($('.number_3').length) {
+				tl.to('.number_3', {
+					yPercent: -900,
+					duration: 0.55,
+					ease: 'expo.inOut'
+				}, 0.08);
+			}
 		
 			tl.play()
 			
